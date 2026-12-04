@@ -45,8 +45,8 @@ export default function HeroNextConfo() {
 
       {/* ─── BLUE SECTION ─── */}
       <section data-hero-end data-dark-section className="relative bg-[#2563eb] pb-10 lg:pb-14">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          {/* Headline: GES left, SUMMIT 2027 right-aligned below */}
+        <div className="mx-auto max-w-[1400px] px-6 pt-6 lg:px-10 lg:pt-10">
+          {/* Headline: GLOBAL ENTREPRENEURSHIP left, SUMMIT 2027 right-aligned below */}
           <h1>
             <span className="mb-2 block font-extrabold italic tracking-[-0.03em] [word-spacing:0.25em] text-white text-[1.9rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.95] uppercase">
               {siteContent.hero.headlineLine1}
