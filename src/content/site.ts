@@ -142,7 +142,7 @@ export const siteContent = {
       { type: "link", href: "/#schedule", label: "EVENTS" },
       { type: "link", href: "/#why-attend", label: "COMPETITIONS" },
       { type: "link", href: "/#speakers", label: "SPEAKERS" },
-      { type: "link", href: "/#partners", label: "SPONSORS" },
+      { type: "link", href: "/sponsors", label: "SPONSORS" },
       { type: "link", href: "/#contact", label: "CONTACT" },
     ] satisfies NavItem[],
   },
