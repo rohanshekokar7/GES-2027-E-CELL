@@ -200,7 +200,7 @@ export const siteContent = {
       organisation: "PhysicsWallah",
       role: "FOUNDER · PhysicsWallah",
       bio: "[Placeholder bio — not published on legacy 2026 site] Founder of PhysicsWallah, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
-      image: "/assets/legacy/speaker/AlakhPandey.founder.PW.webp",
+      image: "/assets/speakers/alakh-pandey.png",
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
@@ -212,7 +212,7 @@ export const siteContent = {
       organisation: "Shaadi.com",
       role: "CO-FOUNDER · Shaadi.com",
       bio: "[Placeholder bio — not published on legacy 2026 site] Co-Founder of Shaadi.com, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
-      image: "/assets/legacy/speaker/AnupamMittal.Cofounder.Shaadi.com.webp",
+      image: "/assets/speakers/anupam-mittal.png",
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
@@ -224,7 +224,7 @@ export const siteContent = {
       organisation: "Google",
       role: "CEO · Google",
       bio: "[Placeholder bio — not published on legacy 2026 site] CEO of Google, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
-      image: "/assets/legacy/speaker/SundarPichai.CEO.Google.webp",
+      image: "/assets/speakers/sundar-pichai.png",
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
@@ -389,7 +389,7 @@ export const siteContent = {
           "Inaugural summit address examining global venture cycles, scientific entrepreneurship, and institutional collaboration.",
         speaker: "Alakh Pandey",
         org: "PhysicsWallah",
-        image: "/assets/legacy/speaker/AlakhPandey.founder.PW.webp",
+        image: "/assets/speakers/alakh-pandey.png",
       },
       {
         title:
@@ -426,7 +426,7 @@ export const siteContent = {
           "Policymakers and venture operators evaluate policy tools that help startups expand internationally.",
         speaker: "Anupam Mittal",
         org: "Shaadi.com",
-        image: "/assets/legacy/speaker/AnupamMittal.Cofounder.Shaadi.com.webp",
+        image: "/assets/speakers/anupam-mittal.png",
       },
       {
         title:
