@@ -51,8 +51,8 @@ export default function FooterNextConfo() {
         opacity={0.7}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 py-16 lg:px-10 lg:py-20">
-        <div className="rounded-3xl border border-white/25 ring-1 ring-blue-500/20 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(37,99,235,0.18),transparent_50%),#0f172a]/90 p-8 sm:p-12 lg:p-14 shadow-[0_0_60px_rgba(37,99,235,0.18)] backdrop-blur-md">
+      <div className="relative mx-auto max-w-[1100px] px-6 py-16 lg:px-10 lg:py-20">
+        <div className="rounded-3xl border border-white/25 ring-1 ring-blue-500/20 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(37,99,235,0.18),transparent_50%),#0f172a]/90 p-8 sm:p-10 lg:p-12 shadow-[0_0_60px_rgba(37,99,235,0.18)] backdrop-blur-md">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
             {/* Left: blue-tinted GES logo only + tagline + email register */}
             <div className="max-w-lg">
