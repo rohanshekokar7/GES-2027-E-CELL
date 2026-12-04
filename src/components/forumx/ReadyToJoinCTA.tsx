@@ -30,13 +30,13 @@ export default function ReadyToJoinCTA() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 lg:gap-20"
+          className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-20"
         >
           {/* Left: headline */}
-          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4.25rem] text-white leading-[1.08] tracking-tight uppercase shrink-0 lg:max-w-[52%]">
+          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] text-white leading-[1.08] tracking-tight uppercase shrink-0 lg:max-w-[52%]">
             {siteContent.cta.headlineLine1}
             <br />
-            <span className="inline-block pl-8">{siteContent.cta.headlineLine2}</span>
+            <span>{siteContent.cta.headlineLine2}</span>
             <br />
             <span>{siteContent.cta.headlineLine3}</span>
           </h2>
