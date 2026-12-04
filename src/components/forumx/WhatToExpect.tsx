@@ -6,6 +6,7 @@ import { siteContent } from "@/content/site";
 
 const groups = siteContent.whatToExpect.groups;
 const items = siteContent.whatToExpect.items;
+const groupCardColors = ["bg-[#bae6fd]", "bg-[#fbcfe8]", "bg-[#fef3c7]"];
 
 export default function WhatToExpect() {
   const ref = useRef(null);
@@ -34,28 +35,36 @@ export default function WhatToExpect() {
           </p>
         </motion.div>
 
-        {/* Startups / Students / Partnering Institutes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border-b border-[#e2e8f0] pb-12 lg:pb-16">
+        {/* Startups / Students / Partnering Institutes — pastel card style */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 pb-12 lg:pb-16">
           {groups.map((grp, i) => (
             <motion.div
               key={grp.num}
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`py-4 px-6 lg:px-8 ${i < groups.length - 1 ? "md:border-r md:border-[#e2e8f0]" : ""}`}
+              className="flex flex-col h-full"
             >
-              <span className="text-[14px] font-semibold text-[#64748b]">{grp.num}.</span>
-              <h3 className="mt-3 text-[1.25rem] sm:text-[1.35rem] font-bold text-[#0f172a] leading-[1.2]">
-                {grp.title}
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {grp.items.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5 text-[15px] sm:text-[16px] leading-[1.65] text-[#475569]">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563eb]" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className={`flex flex-col flex-1 rounded-2xl ${groupCardColors[i % groupCardColors.length]} p-8`}>
+                <h3 className="font-space-grotesk font-black text-[1.65rem] sm:text-[1.9rem] text-[#0f172a] uppercase tracking-wide">
+                  {grp.title}
+                </h3>
+
+                <div className="mt-6 flex items-center gap-0">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f172a]" />
+                  <div className="flex-1 border-t border-dashed border-[#0f172a]" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f172a]" />
+                </div>
+
+                <ul className="mt-6 flex-1 space-y-3">
+                  {grp.items.map((bullet) => (
+                    <li key={bullet} className="font-ticket-bullets flex items-start gap-2.5 text-[17px] leading-snug text-[#0f172a]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f172a]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           ))}
         </div>
