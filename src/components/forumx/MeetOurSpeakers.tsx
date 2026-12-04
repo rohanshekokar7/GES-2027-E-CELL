@@ -4,27 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { siteContent } from "@/content/site";
 
-const speakers = [
-  {
-    name: "Alex Morgan",
-    slug: "alex-morgan",
-    role: "Summit Labs",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=90",
-  },
-  {
-    name: "Jordan Lee",
-    slug: "jordan-lee",
-    role: "Northwind Ventures",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&q=90",
-  },
-  {
-    name: "Sam Rivera",
-    slug: "sam-rivera",
-    role: "Horizon Institute",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=90",
-  },
-];
+const speakers = siteContent.speakers.filter((s) => s.featured);
 
 export default function MeetOurSpeakers() {
   const ref = useRef(null);
@@ -42,20 +24,20 @@ export default function MeetOurSpeakers() {
           className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-16 mb-16 lg:mb-20"
         >
           <h2 className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem] text-[#0f172a] leading-[1.05] tracking-tight uppercase shrink-0 lg:max-w-[50%]">
-            Meet our
+            {siteContent.speakersSection.headlineLine1}
             <br />
-            <span className="inline-block pl-12">speakers</span>
+            <span className="inline-block pl-12">{siteContent.speakersSection.headlineLine2}</span>
           </h2>
 
           <div className="lg:mt-6 max-w-md">
             <p className="font-inter text-[17px] sm:text-[18px] leading-[1.7] text-[#475569]">
-              Global tech leaders, visionary founders, and creators shaping the future - all on one stage.
+              {siteContent.speakersSection.subtitle}
             </p>
             <Link
-              href="/#speakers"
+              href={siteContent.speakersSection.ctaHref}
               className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-[#0f172a] bg-[#0f172a] px-6 py-3 text-[14px] font-semibold text-white uppercase tracking-wide transition-all duration-300 hover:bg-white hover:text-[#0f172a]"
             >
-              View all Speakers
+              {siteContent.speakersSection.ctaLabel}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>

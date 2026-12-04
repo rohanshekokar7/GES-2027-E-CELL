@@ -5,52 +5,9 @@ import Link from "next/link";
 import { motion, useScroll, AnimatePresence, useMotionValueEvent } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import HoverAnimationButton from "@/components/ui/HoverAnimationButton";
+import { siteContent, type NavItem } from "@/content/site";
 
-type NavLink = { href: string; label: string; future?: boolean };
-type NavItem =
-  | { type: "link"; href: string; label: string }
-  | { type: "dropdown"; label: string; items: NavLink[] };
-
-const navItems: NavItem[] = [
-  { type: "link", href: "/", label: "Home" },
-  {
-    type: "dropdown",
-    label: "Conference",
-    items: [
-      { href: "/#about", label: "About ForumX" },
-      { href: "/#tpc", label: "Technical Program Committee (TPC)" },
-      { href: "/#speakers", label: "Keynote Speakers" },
-      { href: "/#venue", label: "Venue" },
-    ],
-  },
-  {
-    type: "dropdown",
-    label: "Authors",
-    items: [
-      { href: "/#cfp", label: "Call for Papers (CFP)" },
-      { href: "/#submission", label: "Submission Guidelines" },
-      { href: "/#dates", label: "Important Dates" },
-    ],
-  },
-  {
-    type: "dropdown",
-    label: "Attend",
-    items: [
-      { href: "/#tickets", label: "Registration" },
-      { href: "/#schedule", label: "Schedule" },
-    ],
-  },
-  {
-    type: "dropdown",
-    label: "Sponsors",
-    items: [
-      { href: "/#sponsorship", label: "Sponsorship Opportunities" },
-      { href: "/#partners", label: "Our Sponsors" },
-      { href: "/#become-sponsor", label: "Become a Sponsor" },
-    ],
-  },
-  { type: "link", href: "/#contact", label: "Contact" },
-];
+const navItems: NavItem[] = siteContent.nav.items;
 
 const SCROLL_THRESHOLD = 50;
 const SCROLL_DELTA = 5;
@@ -103,10 +60,13 @@ export default function NavNextConfo() {
   });
 
   useEffect(() => {
-    checkNavMode();
-    const y = typeof window !== "undefined" ? window.scrollY : 0;
-    lastScrollY.current = y;
-    setAtPageTop(y < 12);
+    const id = requestAnimationFrame(() => {
+      checkNavMode();
+      const y = typeof window !== "undefined" ? window.scrollY : 0;
+      lastScrollY.current = y;
+      setAtPageTop(y < 12);
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   useEffect(() => {
@@ -156,7 +116,7 @@ export default function NavNextConfo() {
           href="/"
           className={`relative z-10 font-bold tracking-[-0.02em] text-xl transition-colors duration-300 hover:opacity-80 ${textLight ? "text-white" : "text-[#1e293b]"}`}
         >
-          ForumX<span className="text-[#2563eb]">.</span>
+          {siteContent.brand.name}<span className="text-[#2563eb]">.</span>
         </Link>
 
         {/* Desktop nav */}
@@ -233,8 +193,8 @@ export default function NavNextConfo() {
             );
           })}
           <div className={`ml-1 mr-4 h-4 w-px shrink-0 ${textLight ? "bg-white/50" : "bg-[#1e293b]/30"}`} />
-          <HoverAnimationButton href="/#tickets" className="btn-hover-anim-primary shrink-0 !py-2.5 !px-10 text-[17px] tracking-widest">
-            Get a ticket
+          <HoverAnimationButton href={siteContent.nav.ctaHref} className="btn-hover-anim-primary shrink-0 !py-2.5 !px-10 text-[17px] tracking-widest">
+            {siteContent.nav.ctaLabel}
           </HoverAnimationButton>
         </div>
 
@@ -331,11 +291,11 @@ export default function NavNextConfo() {
                 );
               })}
               <HoverAnimationButton
-                href="/#tickets"
+                href={siteContent.nav.ctaHref}
                 onClick={() => setOpen(false)}
                 className="btn-hover-anim-primary mt-4 w-fit self-start !py-4 !px-10 text-[17px] tracking-widest"
               >
-                Get a ticket
+                {siteContent.nav.ctaLabel}
               </HoverAnimationButton>
             </div>
           </motion.div>

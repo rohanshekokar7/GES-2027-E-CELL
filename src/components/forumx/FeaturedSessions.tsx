@@ -4,63 +4,9 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
+import { siteContent } from "@/content/site";
 
-const sessions = [
-  {
-    title: "Opening Keynote: The Next Decade of Innovation",
-    time: "9:00 AM",
-    type: "Keynote",
-    description: "A forward-looking view on how organizations can adapt strategy, culture, and technology in a rapidly changing landscape.",
-    speaker: "Alex Morgan",
-    org: "Summit Labs",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80",
-  },
-  {
-    title: "Panel: Leadership in Uncertain Times",
-    time: "11:00 AM",
-    type: "Panel",
-    description: "Executives share lessons on resilience, decision-making, and building teams that thrive under pressure.",
-    speaker: "Jordan Lee",
-    org: "Northwind Ventures",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80",
-  },
-  {
-    title: "Workshop: From Strategy to Execution",
-    time: "2:00 PM",
-    type: "Workshop",
-    description: "Practical frameworks to align stakeholders, prioritize initiatives, and measure outcomes.",
-    speaker: "Sam Rivera",
-    org: "Horizon Institute",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80",
-  },
-  {
-    title: "Fireside: Building Trust at Scale",
-    time: "10:30 AM",
-    type: "Fireside Chat",
-    description: "How leading brands earn loyalty through transparency, ethics, and consistent experience.",
-    speaker: "Morgan Blake",
-    org: "Meridian Group",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80",
-  },
-  {
-    title: "Tech Talk: Data-Driven Decision Making",
-    time: "1:15 PM",
-    type: "Technical Session",
-    description: "Turning analytics into action—tools, pitfalls, and real-world case studies.",
-    speaker: "Taylor Wu",
-    org: "Signal Analytics",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
-  },
-  {
-    title: "Closing Keynote: What We Learned Together",
-    time: "4:00 PM",
-    type: "Closing Keynote",
-    description: "Highlights from the conference and a call to action for the year ahead.",
-    speaker: "Casey Park",
-    org: "Volt Collective",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
-  },
-];
+const sessions = siteContent.featuredSessions.items;
 
 export default function FeaturedSessions() {
   const ref = useRef(null);
@@ -78,15 +24,15 @@ export default function FeaturedSessions() {
             className="shrink-0 lg:max-w-[380px] lg:sticky lg:top-24"
           >
             <h2 className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] text-[#0f172a] leading-[1.05] tracking-tight uppercase">
-              Featured
+              {siteContent.featuredSessions.headlineLine1}
               <br />
-              Sessions
+              {siteContent.featuredSessions.headlineLine2}
             </h2>
             <Link
-              href="/#schedule"
+              href={siteContent.featuredSessions.ctaHref}
               className="mt-8 inline-flex items-center gap-2 rounded-full border-2 border-[#0f172a] bg-[#0f172a] px-6 py-3 text-[14px] font-semibold text-white uppercase tracking-wide transition-all duration-300 hover:bg-white hover:text-[#0f172a]"
             >
-              Full Schedule
+              {siteContent.featuredSessions.ctaLabel}
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>

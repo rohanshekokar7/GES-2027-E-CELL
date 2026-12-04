@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteContent } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Login | ForumX Summit 2027",
-  description: "Sign in to your account.",
+  title: siteContent.pages.login.title,
+  description: siteContent.pages.login.description,
 };
 
 export default function LoginPage() {
   return (
     <main className="min-h-[80vh] bg-[#0a0a0f] pt-28 flex items-center justify-center">
       <div className="mx-auto max-w-md px-6 text-center">
-        <h1 className="text-2xl font-bold text-white">Login</h1>
+        <h1 className="text-2xl font-bold text-white">
+          {siteContent.pages.login.title}
+        </h1>
         <p className="mt-2 text-[#94a3b8]">
-          Login functionality can be connected to your auth provider.
+          {siteContent.pages.login.description}
         </p>
         <Link
           href="/"

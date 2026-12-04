@@ -4,8 +4,9 @@ import { motion, useInView, useScroll, useTransform, useSpring } from "framer-mo
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { siteContent } from "@/content/site";
 
-const COUNTDOWN_TARGET = new Date("2027-06-12T09:00:00-07:00"); // June 12, 2027 9am PT
+const COUNTDOWN_TARGET = new Date(siteContent.about.countdownTargetIso);
 
 function useCountdown(target: Date) {
   const [diff, setDiff] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -145,14 +146,13 @@ export default function AboutSection() {
           className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 lg:gap-20"
         >
           <h2 className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem] text-white leading-[1.05] tracking-tight uppercase shrink-0 lg:max-w-[45%]">
-            Where
+            {siteContent.about.headlineLine1}
             <br />
-            <span className="inline-block pl-8">innovation</span>
-            <br />
-            meets action
+            <span className="inline-block pl-8">{siteContent.about.headlineLine2}</span>
           </h2>
           <p className="font-inter lg:mt-56 text-[17px] sm:text-[18px] lg:text-[19px] leading-[1.7] text-white/90 max-w-xl lg:max-w-2xl">
-            <strong className="font-semibold text-white">ForumX</strong> is a <span className="font-semibold text-white">multi-track summit</span> for <span className="font-semibold text-white">executives, builders, and strategists</span> who want to stay ahead of change. From <span className="font-semibold text-white">keynotes and panels</span> to <span className="font-semibold text-white">hands-on sessions</span> and <span className="font-semibold text-white">curated networking</span>, we focus on <span className="font-semibold text-white">actionable insight</span>, <span className="font-semibold text-white">meaningful connections</span>, and <span className="font-semibold text-white">ideas you can apply on Monday</span>. Replace this copy with your event story—this template is built to be customized.
+            <strong className="font-semibold text-white">{siteContent.about.bodyLead}</strong>{" "}
+            {siteContent.about.bodyText}
           </p>
         </motion.div>
 
@@ -164,14 +164,14 @@ export default function AboutSection() {
         className="mt-16 lg:mt-24 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full px-6 lg:px-10"
       >
         <ParallaxImage
-            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80"
-            alt="Conference networking and collaboration"
+            src={siteContent.about.parallaxImages[0].src}
+            alt={siteContent.about.parallaxImages[0].alt}
             index={0}
             direction="down"
           />
           <ParallaxImage
-            src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200&q=80"
-            alt="Audience at a professional conference"
+            src={siteContent.about.parallaxImages[1].src}
+            alt={siteContent.about.parallaxImages[1].alt}
             index={1}
             direction="up"
             cropTop
@@ -189,7 +189,7 @@ export default function AboutSection() {
           {/* Date - left */}
           <div className="text-white">
             <p className="text-sm font-medium uppercase tracking-widest text-white/70">Date</p>
-            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">Jun 12–14, 2027</p>
+            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">{siteContent.about.dateLabel}</p>
           </div>
 
           {/* Countdown - center */}
@@ -226,7 +226,7 @@ export default function AboutSection() {
           {/* Venue - right */}
           <div id="venue" className="text-white text-right lg:text-right">
             <p className="text-sm font-medium uppercase tracking-widest text-white/70">Venue</p>
-            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">San Francisco, CA</p>
+            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">{siteContent.about.venueLabel}</p>
           </div>
         </motion.div>
       </div>
@@ -235,8 +235,8 @@ export default function AboutSection() {
       <div className="mt-16 lg:mt-24 w-full -mb-px">
         <div className="relative w-full aspect-[16/9] min-h-[280px]">
           <Image
-            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80"
-            alt="Speaker on stage at a conference"
+            src={siteContent.about.bannerImage}
+            alt={siteContent.about.bannerAlt}
             fill
             className="object-cover"
             sizes="100vw"

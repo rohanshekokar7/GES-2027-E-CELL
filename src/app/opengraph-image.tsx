@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { siteContent } from "@/content/site";
 
 export const runtime = "edge";
 
-export const alt = "ForumX Summit 2027";
+export const alt = siteContent.brand.eventName;
 
 export const size = {
   width: 1200,
@@ -28,12 +29,14 @@ export default async function Image() {
           padding: 48,
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: "-0.04em" }}>FORUMX</div>
+        <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: "-0.04em" }}>
+          {siteContent.hero.headlineLine1}
+        </div>
         <div style={{ fontSize: 42, fontWeight: 700, marginTop: 16, opacity: 0.95 }}>
-          SUMMIT 2027
+          {siteContent.hero.headlineLine2}
         </div>
         <div style={{ fontSize: 28, marginTop: 32, opacity: 0.9 }}>
-          June 12–14 · San Francisco, CA
+          {siteContent.hero.dateLabel} · {siteContent.hero.locationLabel}
         </div>
       </div>
     ),

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { siteContent } from "@/content/site";
 
 /** Schema.org Event for Google rich results & AI understanding */
 export function EventJsonLd() {
@@ -13,29 +14,29 @@ export function EventJsonLd() {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      name: "San Francisco, CA",
+      name: `${siteContent.brand.event.venue}, ${siteContent.brand.event.cityCountry}`,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "San Francisco",
-        addressRegion: "CA",
-        addressCountry: "US",
+        addressLocality: "Kharagpur",
+        addressRegion: "WB",
+        addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 37.7749,
-        longitude: -122.4194,
+        latitude: 22.3149,
+        longitude: 87.3105,
       },
     },
     organizer: {
       "@type": "Organization",
-      name: siteConfig.name,
+      name: "Entrepreneurship Cell, IIT Kharagpur",
       url: siteConfig.url,
     },
     offers: {
       "@type": "Offer",
       url: `${siteConfig.url}/#tickets`,
       availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
+      priceCurrency: "INR",
     },
     image: `${siteConfig.url}/opengraph-image`,
   };

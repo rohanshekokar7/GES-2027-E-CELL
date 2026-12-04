@@ -2,16 +2,9 @@
 
 import Image from "next/image";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { siteContent } from "@/content/site";
 
-const images: { src: string; size: "sm" | "md" | "lg" }[] = [
-  { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80", size: "md" },
-  { src: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80", size: "lg" },
-  { src: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80", size: "sm" },
-  { src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80", size: "lg" },
-  { src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80", size: "md" },
-  { src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80", size: "sm" },
-  { src: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80", size: "lg" },
-];
+const images = siteContent.marqueeImages;
 
 const sizeClasses = {
   sm: "w-[240px] lg:w-[280px]",
@@ -44,7 +37,7 @@ export default function ImagesMarquee() {
               key={`${item.src}-${i}`}
               className={`relative aspect-[4/3] shrink-0 overflow-hidden rounded-xl ${sizeClasses[item.size]}`}
             >
-              <Image src={item.src} alt="" fill className="object-cover" sizes="420px" />
+              <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="420px" />
               <div className="absolute inset-0 bg-[#0f172a]/20" />
             </div>
           ))}

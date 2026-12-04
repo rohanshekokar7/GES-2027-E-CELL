@@ -76,7 +76,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.eventName} — San Francisco`,
+        alt: `${siteConfig.eventName} — ${siteConfig.geo.placename}`,
       },
     ],
   },

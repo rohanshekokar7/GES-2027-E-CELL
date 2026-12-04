@@ -1,43 +1,27 @@
+import { siteContent } from "@/content/site";
+
 /**
  * Central SEO / branding config. Override NEXT_PUBLIC_SITE_URL when you use your own domain.
  */
 export const siteConfig = {
-  name: "ForumX",
-  eventName: "ForumX Summit 2027",
-  titleTemplate: "%s | ForumX Summit 2027",
-  defaultTitle: "ForumX Summit 2027 — Conference Website Template",
-  description:
-    "ForumX Summit 2027 — three days of keynotes, workshops, and networking for leaders in technology, strategy, and innovation. June 12–14, 2027 · San Francisco, CA.",
+  name: siteContent.brand.name,
+  eventName: siteContent.brand.eventName,
+  titleTemplate: `%s | ${siteContent.brand.eventName}`,
+  defaultTitle: `${siteContent.brand.eventName} — ${siteContent.brand.tagline}`,
+  description: siteContent.brand.description,
   /** Canonical site origin — no trailing slash */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://forumx-conference-template.vercel.app",
-  locale: "en_US",
-  keywords: [
-    "ForumX",
-    "ForumX Summit",
-    "conference",
-    "summit",
-    "technology",
-    "San Francisco",
-    "2027",
-    "keynotes",
-    "networking",
-  ],
+  url: siteContent.brand.url,
+  locale: siteContent.brand.locale,
+  keywords: [...siteContent.brand.keywords],
   twitter: {
-    site: "@forumx",
-    creator: "@forumx",
+    site: "@ecell_iitkgp",
+    creator: "@ecell_iitkgp",
   },
   /** Geo hints for search & rich results */
-  geo: {
-    region: "US-CA",
-    placename: "San Francisco",
-    /** ICBM: latitude, longitude */
-    icbm: "37.7749, -122.4194",
-  },
+  geo: siteContent.brand.geo,
   event: {
-    startDate: "2027-06-12T09:00:00-07:00",
-    endDate: "2027-06-14T18:00:00-07:00",
-    timeZone: "America/Los_Angeles",
+    startDate: siteContent.brand.event.startDate,
+    endDate: siteContent.brand.event.endDate,
+    timeZone: siteContent.brand.event.timeZone,
   },
 } as const;

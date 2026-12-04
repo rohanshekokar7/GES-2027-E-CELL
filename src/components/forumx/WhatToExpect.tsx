@@ -2,36 +2,16 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { siteContent } from "@/content/site";
 
-const items = [
-  {
-    num: "01",
-    title: "Expert Keynotes",
-    body: "Hear from leaders who set the agenda for your industry.",
-  },
-  {
-    num: "02",
-    title: "Hands-On Workshops",
-    body: "Leave with frameworks and tactics you can use immediately.",
-  },
-  {
-    num: "03",
-    title: "Networking",
-    body: "Meet peers, partners, and sponsors in curated settings.",
-  },
-  {
-    num: "04",
-    title: "Expo & Demos",
-    body: "Explore tools, services, and solutions from top organizations.",
-  },
-];
+const items = siteContent.whatToExpect.items;
 
 export default function WhatToExpect() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="bg-[#f4f4f5] pt-14 pb-24 lg:pt-28 lg:pb-32">
+    <section id="why-attend" className="bg-[#f4f4f5] pt-14 pb-24 lg:pt-28 lg:pb-32">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
         <motion.h2
           ref={ref}
@@ -40,9 +20,9 @@ export default function WhatToExpect() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem] text-[#0f172a] leading-[1.05] tracking-tight uppercase mb-16 lg:mb-20"
         >
-          Why attend
+          {siteContent.whatToExpect.headlineLine1}
           <br />
-          <span className="inline-block pl-16">ForumX Summit 2027</span>
+          <span className="inline-block pl-16">{siteContent.whatToExpect.headlineLine2}</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">

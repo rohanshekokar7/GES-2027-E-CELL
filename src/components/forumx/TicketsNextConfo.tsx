@@ -2,51 +2,9 @@
 
 import { motion } from "framer-motion";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { siteContent } from "@/content/site";
 
-const tiers = [
-  {
-    name: "GENERAL PASS",
-    subtitle: "Core Event Access",
-    price: "$650",
-    original: "$699",
-    features: [
-      "Full event access",
-      "Keynote & session entry",
-      "Networking opportunities",
-      "Access to expo hall",
-      "Conference materials",
-    ],
-    bg: "bg-[#bae6fd]",
-  },
-  {
-    name: "BUSINESS PASS",
-    subtitle: "Premium Experience",
-    price: "$1,099",
-    original: "$1,199",
-    features: [
-      "All general pass perks",
-      "VIP lounge access",
-      "Front-row seating",
-      "Meet & greet with speakers",
-      "Afterparty invitation",
-    ],
-    bg: "bg-[#fbcfe8]",
-  },
-  {
-    name: "VIP PASS",
-    subtitle: "Ultimate Access",
-    price: "$1,195",
-    original: "$1,295",
-    features: [
-      "All business pass perks",
-      "Exclusive backstage access",
-      "Private lunch with speakers",
-      "Priority check-in concierge",
-      "Premium gift package",
-    ],
-    bg: "bg-[#fef3c7]",
-  },
-];
+const tiers = siteContent.tickets.tiers;
 
 export default function TicketsNextConfo() {
   return (
@@ -59,9 +17,9 @@ export default function TicketsNextConfo() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] text-[#0f172a] leading-[1.1] tracking-tight uppercase text-left mb-16 lg:mb-20"
         >
-          Grab your
+          {siteContent.tickets.headlineLine1}
           <br />
-          <span className="inline-block pl-20">ticket now</span>
+          <span className="inline-block pl-20">{siteContent.tickets.headlineLine2}</span>
         </motion.h2>
 
         {/* Cards — equal size, same layout */}
@@ -83,9 +41,11 @@ export default function TicketsNextConfo() {
                 </h3>
                 <p className="mt-1 text-[14px] font-normal text-[#0f172a]">({t.subtitle})</p>
 
-                <div className="mt-2 flex items-baseline">
+                <div className="mt-2 flex items-baseline gap-2">
                   <span className="text-[2rem] sm:text-[2.25rem] font-bold tracking-tight text-[#0f172a]">{t.price}</span>
-                  <span className="text-[14px] font-normal text-[#64748b] line-through">{t.original}</span>
+                  {t.original ? (
+                    <span className="text-[14px] font-normal text-[#64748b] line-through">{t.original}</span>
+                  ) : null}
                 </div>
 
                 <div className="mt-6 flex items-center gap-0">
@@ -104,14 +64,14 @@ export default function TicketsNextConfo() {
                 </ul>
 
                 <InteractiveHoverButton
-                  text="Get Ticket"
+                  text={t.ctaLabel}
                   href="/#tickets"
                   variant="premium"
                   className="mt-20 flex w-full items-center justify-center"
                 />
 
                 <p className="mt-4 text-center text-[15px] font-space-grotesk font-light text-[#64748b]">
-                  Early pricing until May 31 or until sold out
+                  {t.note}
                 </p>
               </div>
             </motion.div>

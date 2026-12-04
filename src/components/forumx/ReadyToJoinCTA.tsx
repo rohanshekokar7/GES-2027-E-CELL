@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import HoverAnimationButton from "@/components/ui/HoverAnimationButton";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { siteContent } from "@/content/site";
 
 export default function ReadyToJoinCTA() {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,22 +34,23 @@ export default function ReadyToJoinCTA() {
         >
           {/* Left: headline */}
           <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] text-white leading-[1.05] tracking-tight uppercase shrink-0 lg:max-w-[45%]">
-            Ready to join
+            {siteContent.cta.headlineLine1}
             <br />
-            <span className="inline-block pl-8">the future</span>
-            <br />of <span>tech?</span>
+            <span className="inline-block pl-8">{siteContent.cta.headlineLine2}</span>
+            <br />
+            <span>{siteContent.cta.headlineLine3}</span>
           </h2>
 
           {/* Right: description + CTA */}
           <div className="flex flex-col gap-8 lg:max-w-xl">
             <p className="font-inter text-[17px] sm:text-[18px] leading-[1.7] text-white/90">
-              Join <span className="font-semibold text-white">ForumX Summit 2027</span>—where <span className="font-semibold text-white">leaders and practitioners</span> connect on <span className="font-semibold text-white">strategy, innovation, and execution</span>. Customize this copy for your event theme.
+              {siteContent.cta.description}
             </p>
             <HoverAnimationButton
-              href="/#tickets"
+              href={siteContent.cta.buttonHref}
               className="btn-hover-anim-primary mt-2 w-fit self-start !py-4 !px-6 text-[16px] tracking-widest"
             >
-              Get your ticket now
+              {siteContent.cta.buttonLabel}
             </HoverAnimationButton>
           </div>
         </motion.div>

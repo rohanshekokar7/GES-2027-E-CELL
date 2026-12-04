@@ -3,37 +3,17 @@
 import Link from "next/link";
 import { Facebook, Linkedin, Twitter } from "lucide-react";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
+import { siteContent } from "@/content/site";
 
 const socialLinks = [
-  { href: "https://facebook.com", icon: Facebook, label: "Facebook" },
-  { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
-  { href: "https://x.com", icon: Twitter, label: "X" },
+  { href: siteContent.brand.social.facebook, icon: Facebook, label: "Facebook" },
+  { href: siteContent.brand.social.linkedin, icon: Linkedin, label: "LinkedIn" },
+  { href: siteContent.brand.social.instagram, icon: Twitter, label: "Instagram" },
 ];
 
-const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "Conference" },
-  { href: "/#cfp", label: "Authors" },
-  { href: "/#tickets", label: "Attend" },
-  { href: "/#partners", label: "Sponsors" },
-  { href: "/#contact", label: "Contact" },
-];
-
-const quickLinks = [
-  { href: "/#about", label: "About ForumX" },
-  { href: "/#speakers", label: "Keynote Speakers" },
-  { href: "/#schedule", label: "Schedule" },
-  { href: "/#venue", label: "Venue" },
-];
-
-const resources = [
-  { href: "/#cfp", label: "Call for Papers" },
-  { href: "/#submission", label: "Submission Guidelines" },
-  { href: "/#dates", label: "Important Dates" },
-  { href: "/#sponsorship", label: "Sponsorship Opportunities" },
-  { href: "/#faq", label: "FAQs" },
-  { href: "/privacy", label: "Privacy" },
-];
+const navigation = siteContent.footer.navigation;
+const quickLinks = siteContent.footer.quickLinks;
+const resources = siteContent.footer.resources;
 
 export default function FooterNextConfo() {
   return (
@@ -54,16 +34,16 @@ export default function FooterNextConfo() {
           {/* Logo + Contact */}
           <div className="lg:col-span-2">
             <p className="font-space-grotesk font-bold text-4xl lg:text-5xl tracking-tight text-white">
-              ForumX<span className="text-[#2563eb]">.</span>
+              {siteContent.footer.brandLabel}<span className="text-[#2563eb]">.</span>
             </p>
             <p className="mt-6 text-[14px] font-medium uppercase tracking-[0.2em] text-white/60">
-              Contact us
+              {siteContent.footer.contactTitle}
             </p>
             <a
-              href="mailto:hello@forumx.example.com"
+              href={`mailto:${siteContent.footer.email}`}
               className="mt-2 block text-[16px] lg:text-[17px] text-white/90 transition-colors hover:text-[#2563eb]"
             >
-              hello@forumx.example.com
+              {siteContent.footer.email}
             </a>
           </div>
 
@@ -127,7 +107,7 @@ export default function FooterNextConfo() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <p className="text-[15px] lg:text-[16px] text-white/60 uppercase tracking-wide">
-            Copyright | © ForumX {new Date().getFullYear()} All rights reserved
+            {siteContent.footer.copyright}
           </p>
           <div className="flex items-center gap-4">
             {socialLinks.map(({ href, icon: Icon, label }) => (

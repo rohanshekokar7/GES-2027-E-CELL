@@ -1,0 +1,899 @@
+export interface NavLink {
+  href: string;
+  label: string;
+  future?: boolean;
+}
+
+export type NavItem =
+  | { type: "link"; href: string; label: string }
+  | { type: "dropdown"; label: string; items: NavLink[] };
+
+export interface SpeakerItem {
+  name: string;
+  slug: string;
+  designation: string;
+  organisation: string;
+  role: string;
+  bio: string;
+  image: string;
+  roleTag: string;
+  sessionTitle: string;
+  featured: boolean;
+}
+
+export interface ExpectItem {
+  num: string;
+  title: string;
+  body: string;
+}
+
+export interface SessionItem {
+  title: string;
+  time: string;
+  type: string;
+  room: string;
+  description: string;
+  speaker: string;
+  org: string;
+  image: string;
+}
+
+export interface TicketTier {
+  name: string;
+  subtitle: string;
+  price: string;
+  original: string;
+  features: string[];
+  bg: string;
+  ctaLabel: string;
+  note: string;
+}
+
+export interface PartnerItem {
+  name: string;
+  logo: string;
+  tier: string;
+  large?: boolean;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface MarqueeImage {
+  src: string;
+  alt: string;
+  size: "sm" | "md" | "lg";
+}
+
+export const siteContent = {
+  brand: {
+    name: "GES 2027",
+    shortName: "GES",
+    eventName: "Global Entrepreneurship Summit 2027",
+    conferenceName: "GES 2027 Research Conference",
+    tagline: "ODYSSEY OF OPULENCE",
+    description:
+      "Global Entrepreneurship Summit 2027 (GES 2027) — India's largest student-run entrepreneurial summit, alongside the GES 2027 Research Conference. 30th January to 1st February 2027 · IIT Kharagpur, India.",
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+      "https://ges-2026.vercel.app",
+    locale: "en_IN",
+    keywords: [
+      "GES 2027",
+      "Global Entrepreneurship Summit",
+      "IIT Kharagpur",
+      "Entrepreneurship Cell",
+      "Research Conference",
+      "Kharagpur",
+      "2027",
+      "keynotes",
+      "startups",
+    ],
+    geo: {
+      region: "IN-WB",
+      placename: "Kharagpur, India",
+      icbm: "22.3149, 87.3105",
+    },
+    event: {
+      startDate: "2027-01-30T09:00:00+05:30",
+      endDate: "2027-02-01T18:00:00+05:30",
+      timeZone: "Asia/Kolkata",
+      datesText: "30TH JANUARY TO 1ST FEBRUARY 2027",
+      shortDatesText: "30 Jan – 1 Feb 2027",
+      venue: "IIT Kharagpur",
+      cityCountry: "Kharagpur, India",
+    },
+    contact: {
+      email: "satakshi@ecell-iitkgp.in",
+      phone: "+91 91133 76876",
+      address: "Entrepreneurship Cell, IIT Kharagpur, West Bengal, India",
+      coordinator: {
+        name: "Satakshi Chauhan",
+        role: "PUBLIC RELATIONS, EAD-LSM COORDINATOR",
+      },
+    },
+    social: {
+      facebook: "https://www.facebook.com/ecell.iitkgp",
+      linkedin:
+        "https://www.linkedin.com/company/entrepreneurship-cell-iit-kharagpur/",
+      instagram: "https://www.instagram.com/ecell_iitkgp/",
+      website: "https://www.ecell-iitkgp.in",
+    },
+  },
+
+  nav: {
+    ctaLabel: "REGISTER",
+    ctaHref: "/#tickets",
+    items: [
+      { type: "link", href: "/", label: "Home" },
+      {
+        type: "dropdown",
+        label: "Summit",
+        items: [
+          { href: "/#about", label: "About GES?" },
+          { href: "/#speakers", label: "Past Speakers" },
+          { href: "/speakers", label: "Speakers Directory" },
+          { href: "/#venue", label: "Venue" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Conference",
+        items: [
+          { href: "/#schedule", label: "Featured Sessions" },
+          { href: "/agenda", label: "Full Programme" },
+          { href: "/#why-attend", label: "Why Attend GES?" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Attend",
+        items: [
+          { href: "/#tickets", label: "Register" },
+          { href: "/#schedule", label: "Programme" },
+          { href: "/#faq", label: "FAQs" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Sponsors",
+        items: [
+          { href: "/#partners", label: "Current Sponsors" },
+          { href: "/#contact", label: "Sponsorship Inquiries" },
+        ],
+      },
+      { type: "link", href: "/#contact", label: "Contact" },
+    ] satisfies NavItem[],
+  },
+
+  hero: {
+    image: "/assets/legacy/assets/about1-XcE6sFxG.jpg",
+    imageAlt:
+      "Global Entrepreneurship Summit keynote and audience at IIT Kharagpur",
+    headlineLine1: "GES",
+    headlineLine2: "SUMMIT 2027",
+    tagline: "ODYSSEY OF OPULENCE",
+    description:
+      "Global Entrepreneurship Summit 2027 — India's largest student-run entrepreneurial summit, alongside the GES 2027 Research Conference.",
+    ctaLabel: "REGISTER",
+    ctaHref: "/#tickets",
+    locationLabel: "IIT Kharagpur, India",
+    dateLabel: "30 Jan – 1 Feb 2027",
+  },
+
+  about: {
+    headlineLine1: "About",
+    headlineLine2: "GES?",
+    bodyLead: "Global Entrepreneurship Summit (GES)",
+    bodyText:
+      "is IIT Kharagpur's annual international corporate summit, organized by the Entrepreneurship Cell. Since its inception in 2007, GES has become India's largest student-run entrepreneurial summit, attracting visionaries from across industries. GES brings together academicians, innovative entrepreneurs, industry leaders, venture capitalists, and ambitious students.",
+    parallaxImages: [
+      {
+        src: "/assets/legacy/assets/about1-XcE6sFxG.jpg",
+        alt: "Global Entrepreneurship Summit keynote and audience at IIT Kharagpur",
+      },
+      {
+        src: "/assets/legacy/assets/about5-DxPTuv0v.JPG",
+        alt: "Entrepreneurs and leaders networking during GES",
+      },
+    ],
+    dateLabel: "30 Jan – 1 Feb 2027",
+    venueLabel: "IIT Kharagpur",
+    countdownTargetIso: "2027-01-30T09:00:00+05:30",
+    bannerImage: "/assets/legacy/assets/about9-D55qqG5H.png",
+    bannerAlt: "Startup showcase and innovation dialogue at GES",
+  },
+
+  speakersSection: {
+    headlineLine1: "Past",
+    headlineLine2: "Speakers",
+    subtitle:
+      "Global Entrepreneurship Summit, IIT Kharagpur — featured past speakers and industry leaders.",
+    ctaLabel: "View Directory",
+    ctaHref: "/speakers",
+  },
+
+  speakers: [
+    {
+      name: "Alakh Pandey",
+      slug: "alakh-pandey",
+      designation: "FOUNDER",
+      organisation: "PhysicsWallah",
+      role: "FOUNDER · PhysicsWallah",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Founder of PhysicsWallah, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
+      image: "/assets/legacy/speaker/AlakhPandey.founder.PW.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: true,
+    },
+    {
+      name: "Anupam Mittal",
+      slug: "anupam-mittal",
+      designation: "CO-FOUNDER",
+      organisation: "Shaadi.com",
+      role: "CO-FOUNDER · Shaadi.com",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Co-Founder of Shaadi.com, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
+      image: "/assets/legacy/speaker/AnupamMittal.Cofounder.Shaadi.com.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: true,
+    },
+    {
+      name: "Sundar Pichai",
+      slug: "sundar-pichai",
+      designation: "CEO",
+      organisation: "Google",
+      role: "CEO · Google",
+      bio: "[Placeholder bio — not published on legacy 2026 site] CEO of Google, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
+      image: "/assets/legacy/speaker/SundarPichai.CEO.Google.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: true,
+    },
+    {
+      name: "Arjun Malhotra",
+      slug: "arjun-malhotra",
+      designation: "CO-FOUNDER",
+      organisation: "HCL",
+      role: "CO-FOUNDER · HCL",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Co-Founder of HCL, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
+      image: "/assets/legacy/speaker/ArjunMalhotra.cofounder.HCL.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Kartik Kumar Marshan",
+      slug: "kartik-kumar-marshan",
+      designation: "FORMER CMO",
+      organisation: "Mastercard",
+      role: "FORMER CMO · Mastercard",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Former CMO at Mastercard, featured past speaker at Global Entrepreneurship Summit, IIT Kharagpur.",
+      image: "/assets/legacy/speaker/KartiKumarMarshan.FormerCMO.Mastercard.webp",
+      roleTag: "PANEL_MEMBER",
+      sessionTitle: "Fireside Chat — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Nitin Gadkari",
+      slug: "nitin-gadkari",
+      designation: "MINISTER",
+      organisation: "Ministry of Road Transport and Highways",
+      role: "MINISTER · Ministry of Road Transport and Highways",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Minister, Ministry of Road Transport and Highways, featured past speaker at GES.",
+      image:
+        "/assets/legacy/speaker/NitinGadkari.Minister.MinistryofRoadtransportandHighways.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Rajat Sharma",
+      slug: "rajat-sharma",
+      designation: "CHAIRMAN",
+      organisation: "India TV",
+      role: "CHAIRMAN · India TV",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Chairman of India TV, featured past speaker at Global Entrepreneurship Summit.",
+      image: "/assets/legacy/speaker/RajatSharma.Chairman.India.webp",
+      roleTag: "PANEL_MEMBER",
+      sessionTitle: "Fireside Chat — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Rajni Hasija",
+      slug: "rajni-hasija",
+      designation: "FORMER DIRECTOR",
+      organisation: "IRCTC",
+      role: "FORMER DIRECTOR · IRCTC",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Former Director of IRCTC, featured past speaker at Global Entrepreneurship Summit.",
+      image: "/assets/legacy/speaker/RajniHasija.FormerDirector.IRCTC.webp",
+      roleTag: "PANEL_MEMBER",
+      sessionTitle: "Panel Discussion — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Ritesh Aggarwal",
+      slug: "ritesh-aggarwal",
+      designation: "CO-FOUNDER",
+      organisation: "OYO",
+      role: "CO-FOUNDER · OYO",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Co-Founder of OYO, featured past speaker at Global Entrepreneurship Summit.",
+      image: "/assets/legacy/speaker/RiteshAggarwal.Cofounder.OYO.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Sean Sohn",
+      slug: "sean-sohn",
+      designation: "CEO",
+      organisation: "Krafton",
+      role: "CEO · Krafton",
+      bio: "[Placeholder bio — not published on legacy 2026 site] CEO of Krafton, featured past speaker at Global Entrepreneurship Summit.",
+      image: "/assets/legacy/speaker/SeanSohn.CEO.Krafton.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Smriti Irani",
+      slug: "smriti-irani",
+      designation: "FORMER MINISTER",
+      organisation: "Ministry of Women and Child Development",
+      role: "FORMER MINISTER · Ministry of Women and Child Development",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Former Minister, Ministry of Women and Child Development, featured past speaker at GES.",
+      image:
+        "/assets/legacy/speaker/Smritiirani.Formerminister.ministryofwomenandchilddev.webp",
+      roleTag: "KEYNOTE",
+      sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
+      featured: false,
+    },
+    {
+      name: "Suresh Prabhu",
+      slug: "suresh-prabhu",
+      designation: "FORMER MINISTER",
+      organisation: "Ministry of Railways",
+      role: "FORMER MINISTER · Ministry of Railways",
+      bio: "[Placeholder bio — not published on legacy 2026 site] Former Minister, Ministry of Railways, featured past speaker at GES.",
+      image:
+        "/assets/legacy/speaker/SureshPrabhu.FormerMinister.MinistryofRailways.webp",
+      roleTag: "WORKSHOP_LEAD",
+      sessionTitle: "Policy & Infrastructure Dialogue — GES",
+      featured: false,
+    },
+  ] satisfies SpeakerItem[],
+
+  whatToExpect: {
+    headlineLine1: "Why attend",
+    headlineLine2: "GES 2027",
+    items: [
+      {
+        num: "01",
+        title: "Plenary Keynotes & Panels",
+        body: "Hear directly from practitioner and academic leaders in curated plenary sessions and moderated debates.",
+      },
+      {
+        num: "02",
+        title: "Research & Case Presentation",
+        body: "Present abstracts, full papers, and case studies to an international cohort of scholars and reviewers.",
+      },
+      {
+        num: "03",
+        title: "Hands-On Workshops",
+        body: "Join small-group, capacity-capped workshops on venture design, policy impact, and research methodology.",
+      },
+      {
+        num: "04",
+        title: "Cross-Sector Networking",
+        body: "Connect across founders, researchers, investors, and ecosystem institutions in structured networking blocks.",
+      },
+    ] satisfies ExpectItem[],
+  },
+
+  sessionsBanner: {
+    src: "/assets/legacy/assets/event1-DdOAbbho.png",
+    alt: "Keynote Sessions at GES",
+  },
+
+  featuredSessions: {
+    headlineLine1: "Featured",
+    headlineLine2: "Sessions",
+    ctaLabel: "Full Programme",
+    ctaHref: "/agenda",
+    items: [
+      {
+        title: "Opening Keynote: Frontier Entrepreneurship in 2027 [Placeholder]",
+        time: "09:30 – 10:30 IST [TBD]",
+        type: "Keynote",
+        room: "Main Auditorium [TBD]",
+        description:
+          "Inaugural summit address examining global venture cycles, scientific entrepreneurship, and institutional collaboration.",
+        speaker: "Alakh Pandey",
+        org: "PhysicsWallah",
+        image: "/assets/legacy/speaker/AlakhPandey.founder.PW.webp",
+      },
+      {
+        title:
+          "Academia-Industry Spinouts & IP Commercialization [Placeholder]",
+        time: "11:00 – 12:30 IST [TBD]",
+        type: "Panel",
+        room: "Plenary Hall A [TBD]",
+        description:
+          "Moderated dialogue among founders, university TTO heads, and institutional investors on unlocking research commercialization.",
+        speaker: "Rajat Sharma",
+        org: "India TV",
+        image: "/assets/legacy/speaker/RajatSharma.Chairman.India.webp",
+      },
+      {
+        title:
+          "Workshop: Translating Research into Venture Pilots [Placeholder]",
+        time: "10:30 – 12:30 IST [TBD]",
+        type: "Workshop",
+        room: "Workshop Studio 1 [TBD]",
+        description:
+          "Interactive clinic for founders and researchers covering customer discovery, pilot contracts, and non-dilutive grants.",
+        speaker: "Suresh Prabhu",
+        org: "Ministry of Railways",
+        image:
+          "/assets/legacy/speaker/SureshPrabhu.FormerMinister.MinistryofRailways.webp",
+      },
+      {
+        title:
+          "Regulatory Sandboxes & Cross-Border Scaling [Placeholder]",
+        time: "14:30 – 16:00 IST [TBD]",
+        type: "Panel",
+        room: "Policy Forum Room [TBD]",
+        description:
+          "Policymakers and venture operators evaluate policy tools that help startups expand internationally.",
+        speaker: "Anupam Mittal",
+        org: "Shaadi.com",
+        image: "/assets/legacy/speaker/AnupamMittal.Cofounder.Shaadi.com.webp",
+      },
+      {
+        title:
+          "Workshop: Mixed-Methods Design for Entrepreneurship Papers [Placeholder]",
+        time: "14:00 – 16:00 IST [TBD]",
+        type: "Workshop",
+        room: "Seminar Room 2 [TBD]",
+        description:
+          "Hands-on methodology clinic for doctoral candidates and early-career researchers preparing journal submissions.",
+        speaker: "Sean Sohn",
+        org: "Krafton",
+        image: "/assets/legacy/speaker/SeanSohn.CEO.Krafton.webp",
+      },
+      {
+        title:
+          "Closing Keynote: Scaling Capital-Efficient Ventures [Placeholder]",
+        time: "16:30 – 17:30 IST [TBD]",
+        type: "Closing Keynote",
+        room: "Main Auditorium [TBD]",
+        description:
+          "Lessons on durable unit economics, international talent, and patient capital in uncertain macro climates.",
+        speaker: "Ritesh Aggarwal",
+        org: "OYO",
+        image: "/assets/legacy/speaker/RiteshAggarwal.Cofounder.OYO.webp",
+      },
+    ] satisfies SessionItem[],
+  },
+
+  tickets: {
+    headlineLine1: "Choose your",
+    headlineLine2: "registration",
+    tiers: [
+      {
+        name: "GES SUMMIT PASS",
+        subtitle: "Free Admission (Default)",
+        price: "Free",
+        original: "",
+        features: [
+          "Single-page registration for keynotes",
+          "Founder panels & ecosystem sessions",
+          "Structured networking blocks",
+          "Instant registration ID",
+          "Email confirmation",
+        ],
+        bg: "bg-[#bae6fd]",
+        ctaLabel: "Register for GES",
+        note: "Summit Dates: 30TH JANUARY TO 1ST FEBRUARY 2027",
+      },
+      {
+        name: "PRESENTER (AUTHOR)",
+        subtitle: "Research Conference",
+        price: "₹4,500",
+        original: "₹6,000",
+        features: [
+          "For authors presenting an accepted abstract",
+          "Full paper, case study, or pitch deck",
+          "All Research Conference tracks",
+          "Plenary sessions & proceedings",
+          "USD rate: $90 early-bird / $120 regular",
+        ],
+        bg: "bg-[#fbcfe8]",
+        ctaLabel: "Register Now",
+        note: "Early bird deadline: [TBD]",
+      },
+      {
+        name: "DELEGATE",
+        subtitle: "Academic / Industry",
+        price: "₹5,500",
+        original: "₹7,500",
+        features: [
+          "Full access to all Research Conference tracks",
+          "Plenary sessions & proceedings",
+          "Cross-sector networking blocks",
+          "Student rate available (₹2,500 / ₹3,500)",
+          "USD rate: $110 early-bird / $150 regular",
+        ],
+        bg: "bg-[#fef3c7]",
+        ctaLabel: "Register Now",
+        note: "Early bird deadline: [TBD]",
+      },
+    ] satisfies TicketTier[],
+  },
+
+  partners: {
+    headlineLine1: "Meet Our",
+    headlineLine2: "partners",
+    ctaLabel: "Become a sponsor",
+    ctaHref: "/#contact",
+    group1Title: "Title & Associate Partners",
+    group1: [
+      {
+        name: "Title Media Partner",
+        logo: "/assets/legacy/sponsor26/Title_Media_Partner_2_2026.png",
+        tier: "TITLE MEDIA PARTNER",
+        large: true,
+      },
+      {
+        name: "Co-Title Partner",
+        logo: "/assets/legacy/sponsor26/C0_Title_Partner_2026.png",
+        tier: "CO-TITLE PARTNER",
+        large: true,
+      },
+      {
+        name: "Title Media Partner (Legacy)",
+        logo: "/assets/legacy/sponsors/Titlemediapartner.png.png",
+        tier: "TITLE MEDIA PARTNER",
+      },
+      {
+        name: "Associate Partner 1",
+        logo: "/assets/legacy/sponsor26/Associate_Partner_1_2026.png",
+        tier: "ASSOCIATE PARTNERS",
+      },
+      {
+        name: "Associate Partner 2",
+        logo: "/assets/legacy/sponsor26/Associate_partner_2_2026.jpg",
+        tier: "ASSOCIATE PARTNERS",
+      },
+      {
+        name: "Associate Partner 3",
+        logo: "/assets/legacy/sponsor26/Associate_Partner_3_2026.jpeg",
+        tier: "ASSOCIATE PARTNERS",
+      },
+      {
+        name: "Associate Partner 4",
+        logo: "/assets/legacy/sponsor26/Associate_partner_4_2026.png",
+        tier: "ASSOCIATE PARTNERS",
+      },
+      {
+        name: "Strategic Partner",
+        logo: "/assets/legacy/sponsor26/Strategic_Partner_2026.jpg",
+        tier: "STRATEGIC PARTNER",
+      },
+    ] satisfies PartnerItem[],
+    group2Title: "CAP & Corporate Partners",
+    group2: [
+      {
+        name: "CAP Title Partner",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_7_2026.jpeg",
+        tier: "CAP TITLE PARTNER",
+      },
+      {
+        name: "Cap Partner 1",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_1_2026.png",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Cap Partner 2",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_2_2026.png",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Cap Partner 3",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_3_2026.png",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Cap Partner 4",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_4_2026.png",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Cap Partner 5",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_5_2026.png",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Cap Partner 6",
+        logo: "/assets/legacy/sponsor26/CAP_Title_Partner_6_2026.jpeg",
+        tier: "CAP PARTNER",
+      },
+      {
+        name: "Corporate Partner 1",
+        logo: "/assets/legacy/sponsor26/Corporate_Partner_1_2026.svg",
+        tier: "CORPORATE PARTNERS",
+      },
+      {
+        name: "Corporate Partner 2",
+        logo: "/assets/legacy/sponsor26/Corporate_Partner_2_2026.png",
+        tier: "CORPORATE PARTNERS",
+      },
+      {
+        name: "Corporate Partner 3",
+        logo: "/assets/legacy/sponsor26/Corporate_Partner_3_2026.jpeg",
+        tier: "CORPORATE PARTNERS",
+      },
+      {
+        name: "Automobile Partner",
+        logo: "/assets/legacy/sponsor26/Automobile_Partner_2026.png",
+        tier: "AUTOMOBILE PARTNERS",
+      },
+      {
+        name: "Technology Partner",
+        logo: "/assets/legacy/sponsor26/Technology_Partner_2026.png",
+        tier: "TECHNOLOGY PARTNER",
+      },
+      {
+        name: "Incubation Partner",
+        logo: "/assets/legacy/sponsor26/Incubation_Partner_2026.jpeg",
+        tier: "INCUBATION PARTNER",
+      },
+      {
+        name: "Knowledge Partner",
+        logo: "/assets/legacy/sponsor26/Knowledge_Partner_2026.webp",
+        tier: "KNOWLEDGE PARTNER",
+      },
+    ] satisfies PartnerItem[],
+    group3Title: "Ecosystem & Media Partners",
+    group3: [
+      {
+        name: "Exclusive Experience Partner",
+        logo: "/assets/legacy/sponsor26/Klook-Logo.png",
+        tier: "EXCLUSIVE EXPERIENCE PARTNER",
+        large: true,
+      },
+      {
+        name: "Accommodation Partner",
+        logo: "/assets/legacy/sponsor26/Accomodation_partner_2026.PNG",
+        tier: "ACCOMMODATION PARTNER",
+      },
+      {
+        name: "Merchandise Partner",
+        logo: "/assets/legacy/sponsor26/Merchandise_Partner_2026.jpeg",
+        tier: "MERCHANDISE PARTNER",
+      },
+      {
+        name: "Ticketing Partner",
+        logo: "/assets/legacy/sponsor26/Ticketing_Partner_2026.svg",
+        tier: "TICKETING PARTNER",
+      },
+      {
+        name: "Study Abroad Partner",
+        logo: "/assets/legacy/sponsor26/Study_Abroad_Partner_2026.jpeg",
+        tier: "STUDY ABROAD PARTNERS",
+      },
+      {
+        name: "Official Beverage Partner",
+        logo: "/assets/legacy/sponsor26/Official_Beverage_Partner_2026.png",
+        tier: "OFFICIAL BEVERAGE PARTNER",
+      },
+      {
+        name: "Entertainment Partner",
+        logo: "/assets/legacy/sponsor26/Entertainment_Partner_2026.png",
+        tier: "ENTERTAINMENT PARTNER",
+      },
+      {
+        name: "Gaming Partner",
+        logo: "/assets/legacy/sponsor26/Gaming_Partner_2026.png",
+        tier: "GAMING PARTNER",
+      },
+      {
+        name: "Hospitality Partner",
+        logo: "/assets/legacy/sponsor26/Hospitality_Partner_2026.png",
+        tier: "HOSPITALITY PARTNER",
+      },
+      {
+        name: "Hydration Partner 1",
+        logo: "/assets/legacy/sponsor26/Hydration_Partner_2026.png",
+        tier: "HYDRATION PARTNER",
+      },
+      {
+        name: "Hydration Partner 2",
+        logo: "/assets/legacy/sponsor26/Hydration_Partner_2026_1.png",
+        tier: "HYDRATION PARTNER",
+      },
+      {
+        name: "Luxury Partner",
+        logo: "/assets/legacy/sponsor26/Luxury_Partner_2026.jpeg",
+        tier: "LUXURY PARTNER",
+      },
+      {
+        name: "Media Partner 1",
+        logo: "/assets/legacy/sponsor26/Media_Partner_1_2026.png",
+        tier: "MEDIA PARTNERS",
+      },
+      {
+        name: "Media Partner 2",
+        logo: "/assets/legacy/sponsor26/Media_Partner_2_2026.jpg",
+        tier: "MEDIA PARTNERS",
+      },
+      {
+        name: "Media Partner 3",
+        logo: "/assets/legacy/sponsor26/Media_Partner_3_2026.jpeg",
+        tier: "MEDIA PARTNERS",
+      },
+      {
+        name: "Media Partner 4",
+        logo: "/assets/legacy/sponsor26/Media_Partner_4_2026.jpeg",
+        tier: "MEDIA PARTNERS",
+      },
+      {
+        name: "Media Partner 5",
+        logo: "/assets/legacy/sponsor26/Media_Partner_5_2026.png",
+        tier: "MEDIA PARTNERS",
+      },
+      {
+        name: "Media Partner 6",
+        logo: "/assets/legacy/sponsor26/Media_Partner_6_2026.jpg",
+        tier: "MEDIA PARTNERS",
+      },
+    ] satisfies PartnerItem[],
+  },
+
+  faq: {
+    items: [
+      {
+        q: "When and where is GES 2027 held?",
+        a: "30TH JANUARY TO 1ST FEBRUARY 2027 at IIT Kharagpur, Kharagpur, India (Asia/Kolkata). Start Time: 09:00 IST [TBD].",
+      },
+      {
+        q: "What is included in GES 2027 Summit Registration vs Research Conference Registration?",
+        a: "GES 2027 Summit Registration offers Free Admission (Default) for keynotes, founder panels, ecosystem sessions, and networking. Research Conference Registration is for presenters, academic delegates, doctoral scholars, and accompanying guests.",
+      },
+      {
+        q: "What formats can be submitted to the Research Conference?",
+        a: "Authors may submit Abstracts (up to 300 words), Full Papers (recommended 4,000–7,000 words including references [TBD]), Case Studies, or Pitch Decks in PDF (.pdf) or Word (.docx), maximum 10 MB.",
+      },
+      {
+        q: "When is the Early Bird Registration Deadline?",
+        a: "[TBD] — Early-bird fees apply automatically until the published Early Bird Registration Deadline.",
+      },
+      {
+        q: "What is the substitution and cancellation policy? [Placeholder]",
+        a: "[Placeholder — Delegate substitutions and refund windows follow the secretariat policy [TBD].]",
+      },
+      {
+        q: "How do I contact the Secretariat?",
+        a: "Email satakshi@ecell-iitkgp.in or call +91 91133 76876 (Entrepreneurship Cell, IIT Kharagpur, West Bengal, India).",
+      },
+    ] satisfies FaqItem[],
+  },
+
+  cta: {
+    headlineLine1: "Fostering the",
+    headlineLine2: "spirit of",
+    headlineLine3: "enterprise",
+    description:
+      "Join us to inspire innovation, foster entrepreneurship, and create a future without limits through marquee keynotes, hands-on workshops, intimate fireside chats, and global networking.",
+    buttonLabel: "REGISTER",
+    buttonHref: "/#tickets",
+  },
+
+  marqueeImages: [
+    {
+      src: "/assets/legacy/poster/ph1.png",
+      alt: "GES Event Moment 1",
+      size: "md",
+    },
+    {
+      src: "/assets/legacy/poster/ph2.png",
+      alt: "GES Event Moment 2",
+      size: "lg",
+    },
+    {
+      src: "/assets/legacy/poster/ph3.png",
+      alt: "GES Event Moment 3",
+      size: "sm",
+    },
+    {
+      src: "/assets/legacy/poster/ph4.png",
+      alt: "GES Event Moment 4",
+      size: "lg",
+    },
+    {
+      src: "/assets/legacy/poster/ph5.png",
+      alt: "GES Event Moment 5",
+      size: "md",
+    },
+    {
+      src: "/assets/legacy/poster/ph6.png",
+      alt: "GES Event Moment 6",
+      size: "sm",
+    },
+    {
+      src: "/assets/legacy/poster/ph7.png",
+      alt: "GES Event Moment 7",
+      size: "lg",
+    },
+  ] satisfies MarqueeImage[],
+
+  footer: {
+    brandLabel: "GES 2027",
+    contactTitle: "Contact us",
+    email: "satakshi@ecell-iitkgp.in",
+    navigation: [
+      { href: "/", label: "Home" },
+      { href: "/#about", label: "About" },
+      { href: "/#why-attend", label: "Events" },
+      { href: "/#speakers", label: "Speakers" },
+      { href: "/#partners", label: "Sponsors" },
+      { href: "/#contact", label: "Contact" },
+    ],
+    quickLinks: [
+      { href: "/#about", label: "About GES?" },
+      { href: "/#speakers", label: "Past Speakers" },
+      { href: "/agenda", label: "Programme" },
+      { href: "/#venue", label: "Venue" },
+    ],
+    resources: [
+      { href: "/#tickets", label: "Register" },
+      { href: "/#schedule", label: "Research Conference" },
+      { href: "/#faq", label: "FAQs" },
+      { href: "/privacy", label: "Privacy Policy" },
+    ],
+    copyright: "© 2027 GES Entrepreneurship Cell",
+  },
+
+  pages: {
+    privacy: {
+      title: "Privacy Policy",
+      summary:
+        "How we collect, process, store, and honour data export/deletion requests for participants.",
+      sections: [
+        {
+          heading: "1. Data We Collect",
+          body: "We collect only the personal information you explicitly provide during account creation, event registration, paper submission, or contact enquiries.",
+        },
+        {
+          heading: "2. Purpose & Legal Basis",
+          body: "Your data is processed solely to administer GES 2027 and the GES 2027 Research Conference, issue receipts and submission updates, and maintain event safety.",
+        },
+        {
+          heading: "3. Payment Security",
+          body: "Card and UPI payment credentials are handled exclusively by our PCI-DSS compliant payment gateway (Razorpay). No card numbers are stored on our servers.",
+        },
+        {
+          heading: "4. Data Retention & Your Rights",
+          body: "You may request a copy (JSON/CSV export) or permanent deletion of your personal data at any time by contacting the Secretariat at satakshi@ecell-iitkgp.in.",
+        },
+      ],
+    },
+    blog: {
+      title: "Updates",
+      description:
+        "[Placeholder — No blog posts were published on the source GES site.]",
+    },
+    login: {
+      title: "Login",
+      description:
+        "Sign in to your GES 2027 account (authentication provider can be connected here).",
+    },
+    signup: {
+      title: "Sign Up",
+      description:
+        "Create your GES 2027 account (registration can be connected to your auth provider).",
+    },
+  },
+} as const;

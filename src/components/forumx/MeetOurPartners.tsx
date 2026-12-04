@@ -3,31 +3,15 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { siteContent } from "@/content/site";
 
 type Partner = { name: string; logo: string; large?: boolean };
 
-const diamondPartners: Partner[] = [
-  { name: "IEEE", logo: "/partners/ieee.png" },
-  { name: "Sony", logo: "/partners/sony.png" },
-  { name: "JPMorgan", logo: "/partners/jpmorgan.png" },
-  { name: "Bank of America", logo: "/partners/bofa.png" },
-];
+const diamondPartners: Partner[] = siteContent.partners.group1;
 
-const platinumPartners: Partner[] = [
-  { name: "Google", logo: "/partners/google.png" },
-  { name: "Amazon", logo: "/partners/amazon.png" },
-  { name: "Facebook", logo: "/partners/facebook.png" },
-  { name: "PayPal", logo: "/partners/paypal.png" },
-];
+const platinumPartners: Partner[] = siteContent.partners.group2;
 
-const goldPartners: Partner[] = [
-  { name: "YouTube", logo: "/partners/youtube.png" },
-  { name: "Honda", logo: "/partners/honda.png" },
-  { name: "Nike", logo: "/partners/nike.png", large: true },
-  { name: "Samsung", logo: "/partners/Samsung.png" },
-  { name: "United", logo: "/partners/united.png", large: true },
-  { name: "GE Appliances", logo: "/partners/ge.png", large: true },
-];
+const goldPartners: Partner[] = siteContent.partners.group3;
 
 const LOGO_SIZE = { width: 140, height: 48 };
 const LOGO_SIZE_LARGE = { width: 180, height: 56 };
@@ -105,15 +89,15 @@ export default function MeetOurPartners() {
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-space-grotesk font-bold text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] text-[#0f172a] leading-[1.05] tracking-tight uppercase">
-            Meet Our
+            {siteContent.partners.headlineLine1}
             <br />
-            <span className="inline-block pl-12">partners</span>
+            <span className="inline-block pl-12">{siteContent.partners.headlineLine2}</span>
           </h2>
           <Link
-            href="/#sponsors"
+            href={siteContent.partners.ctaHref}
             className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-[#0f172a] bg-[#0f172a] px-6 py-3 text-[14px] font-semibold text-white uppercase tracking-wide transition-all duration-300 hover:bg-white hover:text-[#0f172a]"
           >
-            Become a sponsor
+            {siteContent.partners.ctaLabel}
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -130,14 +114,14 @@ export default function MeetOurPartners() {
           <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[0.55fr_1fr]">
             <div className="min-w-0 overflow-hidden rounded-[20px] border border-[#e5e7eb] bg-white px-8 py-12 shadow-sm">
               <p className="mb-8 text-center text-lg font-semibold uppercase tracking-wider text-[#374151]">
-                Diamond partner
+                {siteContent.partners.group1Title}
               </p>
               <Marquee items={diamondPartners} className="py-4" />
             </div>
 
             <div className="min-w-0 overflow-hidden rounded-[20px] border border-[#e5e7eb] bg-white px-8 py-12 shadow-sm">
               <p className="mb-8 text-center text-lg font-semibold uppercase tracking-wider text-[#374151]">
-                Platinum partners
+                {siteContent.partners.group2Title}
               </p>
               <Marquee items={platinumPartners} className="py-4" />
             </div>
@@ -145,7 +129,7 @@ export default function MeetOurPartners() {
 
           <div className="rounded-[20px] border border-[#e5e7eb] bg-white px-8 py-12 shadow-sm">
             <p className="mb-8 text-center text-lg font-semibold uppercase tracking-wider text-[#374151]">
-              Gold partners
+              {siteContent.partners.group3Title}
             </p>
             <Marquee items={goldPartners} className="py-4" />
           </div>

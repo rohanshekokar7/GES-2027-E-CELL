@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useRef } from "react";
 import HoverAnimationButton from "@/components/ui/HoverAnimationButton";
 import Image from "next/image";
+import { siteContent } from "@/content/site";
 
 export default function HeroNextConfo() {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,8 +27,8 @@ export default function HeroNextConfo() {
           }}
         >
           <Image
-            src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1920&q=85"
-            alt="ForumX Summit — audience seated for a keynote and speaker"
+            src={siteContent.hero.image}
+            alt={siteContent.hero.imageAlt}
             fill
             className="object-cover object-[center_66%] scale-[1.1] grayscale brightness-[0.45] contrast-110"
             priority
@@ -48,10 +49,10 @@ export default function HeroNextConfo() {
           {/* Headline: FORUMX left, SUMMIT 2027 right-aligned below */}
           <h1>
             <span className="block font-extrabold italic tracking-[-0.04em] text-white text-[3.5rem] sm:text-[5rem] md:text-[6.5rem] lg:text-[8rem] xl:text-[9.5rem] leading-[0.95] uppercase">
-              FORUMX
+              {siteContent.hero.headlineLine1}
             </span>
             <span className="block text-right font-extrabold italic tracking-[-0.04em] text-white text-[3.5rem] sm:text-[5rem] md:text-[6.5rem] lg:text-[8rem] xl:text-[9.5rem] leading-[0.95] uppercase">
-              SUMMIT 2027
+              {siteContent.hero.headlineLine2}
             </span>
           </h1>
 
@@ -60,16 +61,16 @@ export default function HeroNextConfo() {
             {/* Left: tagline + description + button */}
             <div className="max-w-lg">
               <p className="text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
-                Ready to be part of it?
+                {siteContent.hero.tagline}
               </p>
               <p className="mt-2.5 text-lg sm:text-lg leading-relaxed text-white/90">
-                Join leaders in <strong className="italic font-bold text-white">technology, strategy, and innovation</strong> for three days of keynotes, workshops, and networking. Reserve your pass and shape what comes next.
+                {siteContent.hero.description}
               </p>
               <HoverAnimationButton
-                href="/#tickets"
+                href={siteContent.hero.ctaHref}
                 className="btn-hover-anim-hero mt-12 !py-4 !px-10 text-[17px] tracking-widest"
               >
-                Get a ticket
+                {siteContent.hero.ctaLabel}
               </HoverAnimationButton>
             </div>
 
@@ -79,13 +80,13 @@ export default function HeroNextConfo() {
                 <svg className="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
                 </svg>
-                <span className="text-base font-medium uppercase tracking-widest">San Francisco, CA</span>
+                <span className="text-base font-medium uppercase tracking-widest">{siteContent.hero.locationLabel}</span>
               </div>
               <div className="flex items-center gap-3 bg-[#1d4ed8] px-6 py-4 text-white">
                 <svg className="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z" />
                 </svg>
-                <span className="text-base font-medium uppercase tracking-widest">June 12–14, 2027</span>
+                <span className="text-base font-medium uppercase tracking-widest">{siteContent.hero.dateLabel}</span>
               </div>
             </div>
           </div>

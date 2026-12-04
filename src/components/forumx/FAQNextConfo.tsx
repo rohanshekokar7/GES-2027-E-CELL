@@ -2,15 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { siteContent } from "@/content/site";
 
-const faqs = [
-  { q: "What's included in my ticket?", a: "Each pass includes access to sessions, networking events, and the expo area. VIP & Business passes offer added perks like front-row seating, speaker meet & greet, and more." },
-  { q: "Will sessions be recorded?", a: "Yes. Key sessions will be recorded and made available to all registered attendees within one week of the event." },
-  { q: "Do I need a printed ticket?", a: "No — digital tickets are accepted. Show your confirmation email or QR code at check-in." },
-  { q: "Is there a student discount?", a: "Yes. Contact us with your .edu email for eligibility and discounted pricing." },
-  { q: "Can I transfer my ticket?", a: "Tickets are transferable up to 48 hours before the event. Contact support for details." },
-  { q: "Where is the venue?", a: "The main program is held at a downtown convention center in San Francisco, CA. Full address, transit, and parking details are included with your ticket confirmation—replace this text with your real venue." },
-];
+const faqs = siteContent.faq.items;
 
 export default function FAQNextConfo() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

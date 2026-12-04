@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteContent } from "@/content/site";
 
 export default function ConferenceSessionsImage() {
   return (
@@ -8,8 +9,8 @@ export default function ConferenceSessionsImage() {
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
         <div className="overflow-hidden rounded-xl">
           <Image
-            src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1400&q=80"
-            alt="Conference auditorium and breakout sessions"
+            src={siteContent.sessionsBanner.src}
+            alt={siteContent.sessionsBanner.alt}
             width={1400}
             height={700}
             className="h-auto w-full object-cover aspect-[2/1]"
