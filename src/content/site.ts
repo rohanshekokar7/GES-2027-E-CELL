@@ -767,9 +767,9 @@ export const siteContent = {
   },
 
   cta: {
-    headlineLine1: "Fostering the",
-    headlineLine2: "spirit of",
-    headlineLine3: "enterprise",
+    headlineLine1: "Fostering the spirit of",
+    headlineLine2: "entrepreneurship in the",
+    headlineLine3: "campus and beyond.",
     description:
       "Join us to inspire innovation, foster entrepreneurship, and create a future without limits through marquee keynotes, hands-on workshops, intimate fireside chats, and global networking.",
     buttonLabel: "REGISTER",

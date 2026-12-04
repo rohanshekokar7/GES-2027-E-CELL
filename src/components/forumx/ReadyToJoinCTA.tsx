@@ -11,7 +11,7 @@ export default function ReadyToJoinCTA() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section data-dark-section className="relative overflow-hidden pt-16 pb-24 lg:pt-20 lg:pb-32">
+    <section data-dark-section className="relative overflow-hidden pt-24 pb-32 lg:pt-32 lg:pb-40">
       {/* Dark background - same as About section */}
       <div className="absolute inset-0 bg-[#000]" aria-hidden />
       <DottedGlowBackground
@@ -33,7 +33,7 @@ export default function ReadyToJoinCTA() {
           className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 lg:gap-20"
         >
           {/* Left: headline */}
-          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] text-white leading-[1.05] tracking-tight uppercase shrink-0 lg:max-w-[45%]">
+          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4.25rem] text-white leading-[1.08] tracking-tight uppercase shrink-0 lg:max-w-[52%]">
             {siteContent.cta.headlineLine1}
             <br />
             <span className="inline-block pl-8">{siteContent.cta.headlineLine2}</span>
@@ -43,7 +43,7 @@ export default function ReadyToJoinCTA() {
 
           {/* Right: description + CTA */}
           <div className="flex flex-col gap-8 lg:max-w-xl">
-            <p className="font-inter text-[17px] sm:text-[18px] leading-[1.7] text-white/90">
+            <p className="font-inter text-[18px] sm:text-[20px] leading-[1.75] text-white/90">
               {siteContent.cta.description}
             </p>
             <HoverAnimationButton
