@@ -116,24 +116,27 @@ export default function NavNextConfo() {
         <Link
           href="/"
           aria-label={siteContent.brand.navTitle}
-          className="relative z-10 flex items-center gap-3 shrink-0 transition-opacity duration-300 hover:opacity-80"
+          className="relative z-10 flex items-center shrink-0 transition-opacity duration-300 hover:opacity-80"
         >
-          <Image
-            src={siteContent.brand.logos.gesBanner}
-            alt={siteContent.brand.logos.gesBannerAlt}
-            width={180}
-            height={42}
-            className={`h-8 sm:h-10 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert hue-rotate-180"}`}
-            priority
-          />
-          <Image
-            src={siteContent.brand.logos.ecellHeader}
-            alt={siteContent.brand.logos.ecellHeaderAlt}
-            width={180}
-            height={36}
-            className={`hidden sm:block h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert"}`}
-            priority
-          />
+          {navMode === "glass" ? (
+            <Image
+              src={siteContent.brand.logos.ecellHeader}
+              alt={siteContent.brand.logos.ecellHeaderAlt}
+              width={220}
+              height={44}
+              className="h-8 sm:h-10 w-auto object-contain transition-all duration-300"
+              priority
+            />
+          ) : (
+            <Image
+              src={siteContent.brand.logos.gesBanner}
+              alt={siteContent.brand.logos.gesBannerAlt}
+              width={180}
+              height={42}
+              className={`h-8 sm:h-10 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert hue-rotate-180"}`}
+              priority
+            />
+          )}
         </Link>
 
         {/* Desktop nav */}

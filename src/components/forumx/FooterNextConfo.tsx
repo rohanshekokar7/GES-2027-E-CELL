@@ -1,22 +1,43 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Linkedin, Twitter } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail } from "lucide-react";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { siteContent } from "@/content/site";
 
 const socialLinks = [
   { href: siteContent.brand.social.facebook, icon: Facebook, label: "Facebook" },
+  { href: siteContent.brand.social.instagram, icon: Instagram, label: "Instagram" },
   { href: siteContent.brand.social.linkedin, icon: Linkedin, label: "LinkedIn" },
-  { href: siteContent.brand.social.instagram, icon: Twitter, label: "Instagram" },
 ];
 
-const navigation = siteContent.footer.navigation;
-const quickLinks = siteContent.footer.quickLinks;
-const resources = siteContent.footer.resources;
+const leftLinks = [
+  { href: "/", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#why-attend", label: "Competitions" },
+  { href: "/#partners", label: "Sponsors" },
+];
+
+const rightLinks = [
+  { href: "/#schedule", label: "Events" },
+  { href: "/#speakers", label: "Speakers" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/#tickets", label: "Register" },
+];
 
 export default function FooterNextConfo() {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const target = document.getElementById("tickets");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <footer id="contact" data-dark-section className="relative overflow-hidden bg-[#000] text-white">
       <DottedGlowBackground
@@ -30,106 +51,93 @@ export default function FooterNextConfo() {
         opacity={0.7}
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 py-20 lg:px-10 lg:py-24">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
-          {/* Logo + Contact */}
-          <div className="lg:col-span-2">
-            <Image
-              src={siteContent.brand.logos.ecellHeader}
-              alt={siteContent.brand.logos.ecellHeaderAlt}
-              width={260}
-              height={52}
-              className="mb-5 h-10 sm:h-12 w-auto object-contain"
-            />
-            <p className="font-space-grotesk font-bold text-4xl lg:text-5xl tracking-tight text-white">
-              {siteContent.footer.brandLabel}<span className="text-[#2563eb]">.</span>
+      <div className="relative mx-auto max-w-[1400px] px-6 py-16 lg:px-10 lg:py-20">
+        <div className="rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(234,88,12,0.18),transparent_42%),#0b0b0f] p-8 sm:p-12 lg:p-14 shadow-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
+            {/* Left: GES logo only + tagline + email register */}
+            <div className="max-w-lg">
+              <Image
+                src={siteContent.brand.logos.gesBanner}
+                alt={siteContent.brand.logos.gesBannerAlt}
+                width={260}
+                height={60}
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
+              <p className="mt-5 text-lg font-semibold text-white">
+                Join us to inspire innovation
+              </p>
+
+              <form onSubmit={handleSubmit} className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="flex flex-1 min-w-[220px] items-center gap-2.5 rounded-full border border-white/15 bg-black/50 px-4 py-3 focus-within:border-white/35">
+                  <Mail className="h-4 w-4 shrink-0 text-white/40" aria-hidden="true" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Your mail address"
+                    aria-label="Your mail address"
+                    className="w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(249,115,22,0.45)] transition-opacity hover:opacity-90 cursor-pointer"
+                >
+                  REGISTER
+                </button>
+              </form>
+            </div>
+
+            {/* Right: 2 link columns */}
+            <div className="grid grid-cols-2 gap-12 sm:gap-24 lg:pr-8">
+              <ul className="space-y-3.5">
+                {leftLinks.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link
+                      href={l.href}
+                      className="text-[15px] text-white/75 transition-colors hover:text-white"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="space-y-3.5">
+                {rightLinks.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link
+                      href={l.href}
+                      className="text-[15px] text-white/75 transition-colors hover:text-white"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p className="text-sm text-white/50">
+              {siteContent.footer.copyright}
             </p>
-            <p className="mt-6 text-[14px] font-medium uppercase tracking-[0.2em] text-white/60">
-              {siteContent.footer.contactTitle}
-            </p>
-            <a
-              href={`mailto:${siteContent.footer.email}`}
-              className="mt-2 block text-[16px] lg:text-[17px] text-white/90 transition-colors hover:text-[#2563eb]"
-            >
-              {siteContent.footer.email}
-            </a>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-white/60">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {navigation.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-[16px] text-white/90 transition-colors uppercase tracking-wide hover:text-[#2563eb]"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-medium uppercase tracking-widest text-white/50">
+                CONNECT WITH
+              </span>
+              {socialLinks.map(({ href, icon: Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                </a>
               ))}
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-white/60">
-              Quick links
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {quickLinks.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-[16px] text-white/90 transition-colors uppercase tracking-wide hover:text-[#2563eb]"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-white/60">
-              Resources
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {resources.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-[16px] text-white/90 transition-colors uppercase tracking-wide hover:text-[#2563eb]"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <p className="text-[15px] lg:text-[16px] text-white/60 uppercase tracking-wide">
-            {siteContent.footer.copyright}
-          </p>
-          <div className="flex items-center gap-4">
-            {socialLinks.map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="text-white/60 transition-colors hover:text-[#2563eb]"
-              >
-                <Icon className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={1.5} />
-              </a>
-            ))}
+            </div>
           </div>
         </div>
       </div>
