@@ -152,9 +152,9 @@ function AnimatedCounter({
 export default function AboutSection() {
   const ref = useRef(null);
   const imagesRef = useRef(null);
+  const countersRef = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const imagesInView = useInView(imagesRef, { once: true, margin: "-100px" });
-  const countdown = useCountdown(COUNTDOWN_TARGET);
+  const countersInView = useInView(countersRef, { once: true, amount: 0.3 });
 
   return (
     <section id="about" data-dark-section className="relative pt-10 pb-0 overflow-hidden">
@@ -218,73 +218,21 @@ export default function AboutSection() {
           />
       </div>
 
-      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
-        {/* Countdown + date + venue */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={imagesInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 lg:mt-24 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-12"
-        >
-          {/* Date - left */}
-          <div className="text-white">
-            <p className="text-sm font-medium uppercase tracking-widest text-white/70">Date</p>
-            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">{siteContent.about.dateLabel}</p>
-          </div>
-
-          {/* Countdown - center */}
-          <div className="flex items-center gap-4 sm:gap-8 lg:gap-10">
-            <div className="text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tabular-nums text-white font-space-grotesk">
-                {String(countdown.days).padStart(2, "0")}
-              </p>
-              <p className="mt-1 text-sm sm:text-base font-medium uppercase tracking-widest text-white/70">Days</p>
-            </div>
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white/60">:</span>
-            <div className="text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tabular-nums text-white font-space-grotesk">
-                {String(countdown.hours).padStart(2, "0")}
-              </p>
-              <p className="mt-1 text-sm sm:text-base font-medium uppercase tracking-widest text-white/70">Hours</p>
-            </div>
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white/60">:</span>
-            <div className="text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tabular-nums text-white font-space-grotesk">
-                {String(countdown.minutes).padStart(2, "0")}
-              </p>
-              <p className="mt-1 text-sm sm:text-base font-medium uppercase tracking-widest text-white/70">Minutes</p>
-            </div>
-            <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white/60">:</span>
-            <div className="text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tabular-nums text-white font-space-grotesk">
-                {String(countdown.seconds).padStart(2, "0")}
-              </p>
-              <p className="mt-1 text-sm sm:text-base font-medium uppercase tracking-widest text-white/70">Seconds</p>
-            </div>
-          </div>
-
-          {/* Venue - right */}
-          <div id="venue" className="text-white text-right lg:text-right">
-            <p className="text-sm font-medium uppercase tracking-widest text-white/70">Venue</p>
-            <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">{siteContent.about.venueLabel}</p>
-          </div>
-        </motion.div>
-
+      <div id="venue" className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
         {/* Impact Counters */}
         <motion.div
+          ref={countersRef}
           initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          animate={countersInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 lg:mt-16 rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm px-4 py-8 sm:px-8 sm:py-10 shadow-[0_0_50px_rgba(37,99,235,0.12)]"
+          className="mt-16 lg:mt-24 rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm px-4 py-8 sm:px-8 sm:py-10 shadow-[0_0_50px_rgba(37,99,235,0.12)]"
         >
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-white/15">
             {siteContent.about.impactCounters.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                animate={countersInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
                 className="flex flex-col items-center justify-center text-center px-4 group"
               >
@@ -293,7 +241,7 @@ export default function AboutSection() {
                     target={stat.value}
                     suffix={stat.suffix}
                     decimals={stat.decimals}
-                    active={imagesInView}
+                    active={countersInView}
                   />
                 </p>
                 <p className="mt-1.5 text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-white/70">
