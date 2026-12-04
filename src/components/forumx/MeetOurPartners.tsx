@@ -13,31 +13,25 @@ const platinumPartners: Partner[] = siteContent.partners.group2;
 
 const goldPartners: Partner[] = siteContent.partners.group3;
 
-const LOGO_SIZE = { width: 140, height: 48 };
-const LOGO_SIZE_LARGE = { width: 180, height: 56 };
-
 function LogoImage({
   src,
   alt,
   className = "",
-  large = false,
 }: {
   src: string;
   alt: string;
   className?: string;
-  large?: boolean;
 }) {
-  const size = large ? LOGO_SIZE_LARGE : LOGO_SIZE;
   return (
     <div
-      className={`relative flex items-center justify-center ${large ? "h-14 w-[180px]" : "h-12 w-[140px]"} ${className}`}
+      className={`relative flex h-20 w-[200px] items-center justify-center ${className}`}
     >
       <Image
         src={src}
         alt={alt}
-        width={size.width}
-        height={size.height}
-        className={`object-contain object-center ${large ? "max-h-14 max-w-[180px]" : "max-h-12 max-w-[140px]"}`}
+        fill
+        sizes="200px"
+        className="object-contain object-center"
         onError={(e) => {
           const target = e.target as HTMLImageElement;
           target.style.display = "none";
@@ -60,14 +54,14 @@ function Marquee({
   const duplicated = [...items, ...items];
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <div className="flex w-max animate-marquee-right-left gap-12 lg:gap-16">
+    <div className={`group relative overflow-hidden ${className}`}>
+      <div className="flex w-max animate-marquee-right-left gap-12 lg:gap-16 group-hover:[animation-play-state:paused]">
         {duplicated.map((item, i) => (
           <div
             key={`${item.name}-${i}`}
             className="flex shrink-0 items-center justify-center"
           >
-            <LogoImage src={item.logo} alt={item.name} large={item.large} />
+            <LogoImage src={item.logo} alt={item.name} />
           </div>
         ))}
       </div>
