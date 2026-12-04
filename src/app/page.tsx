@@ -4,7 +4,6 @@ import MeetOurSpeakers from "@/components/forumx/MeetOurSpeakers";
 import WhatToExpect from "@/components/forumx/WhatToExpect";
 import ConferenceSessionsImage from "@/components/forumx/ConferenceSessionsImage";
 import FeaturedSessions from "@/components/forumx/FeaturedSessions";
-import TicketsNextConfo from "@/components/forumx/TicketsNextConfo";
 import FAQNextConfo from "@/components/forumx/FAQNextConfo";
 import ReadyToJoinCTA from "@/components/forumx/ReadyToJoinCTA";
 import ImagesMarquee from "@/components/forumx/ImagesMarquee";
@@ -20,7 +19,6 @@ export default function Home() {
       <WhatToExpect />
       <ConferenceSessionsImage />
       <FeaturedSessions />
-      <TicketsNextConfo />
       <FAQNextConfo />
       <ReadyToJoinCTA />
       <ImagesMarquee />
