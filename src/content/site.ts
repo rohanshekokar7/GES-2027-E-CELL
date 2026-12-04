@@ -181,6 +181,13 @@ export const siteContent = {
     dateLabel: "30 Jan – 1 Feb 2027",
     venueLabel: "IIT Kharagpur",
     countdownTargetIso: "2027-01-30T09:00:00+05:30",
+    impactCounters: [
+      { value: 60, suffix: "+", decimals: 0, label: "SPEAKERS" },
+      { value: 2700, suffix: "+", decimals: 0, label: "PARTICIPANTS" },
+      { value: 300, suffix: "+", decimals: 0, label: "STARTUPS" },
+      { value: 18, suffix: "M+", decimals: 0, label: "MILLION AT STAKE" },
+      { value: 1.2, suffix: "CR+", decimals: 1, label: "EMPRESARIO" },
+    ],
     bannerImage: "/assets/legacy/assets/about9-D55qqG5H.png",
     bannerAlt: "Startup showcase and innovation dialogue at GES",
   },

@@ -109,6 +109,46 @@ function ParallaxImage({
   );
 }
 
+function AnimatedCounter({
+  target,
+  suffix,
+  decimals,
+  active,
+}: {
+  target: number;
+  suffix: string;
+  decimals: number;
+  active: boolean;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+    let rafId = 0;
+    const duration = 1400;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(target * eased);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [active, target]);
+
+  const formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+  return (
+    <span className="tabular-nums">
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
 export default function AboutSection() {
   const ref = useRef(null);
   const imagesRef = useRef(null);
@@ -227,6 +267,40 @@ export default function AboutSection() {
           <div id="venue" className="text-white text-right lg:text-right">
             <p className="text-sm font-medium uppercase tracking-widest text-white/70">Venue</p>
             <p className="mt-1 text-3xl sm:text-4xl font-bold uppercase tracking-wide font-space-grotesk">{siteContent.about.venueLabel}</p>
+          </div>
+        </motion.div>
+
+        {/* Impact Counters */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 lg:mt-16 rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm px-4 py-8 sm:px-8 sm:py-10 shadow-[0_0_50px_rgba(37,99,235,0.12)]"
+        >
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-white/15">
+            {siteContent.about.impactCounters.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="flex flex-col items-center justify-center text-center px-4 group"
+              >
+                <p className="font-space-grotesk text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#60a5fa] transition-colors duration-300 group-hover:text-white">
+                  <AnimatedCounter
+                    target={stat.value}
+                    suffix={stat.suffix}
+                    decimals={stat.decimals}
+                    active={imagesInView}
+                  />
+                </p>
+                <p className="mt-1.5 text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-white/70">
+                  {stat.label}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
