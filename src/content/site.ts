@@ -351,28 +351,52 @@ export const siteContent = {
   ] satisfies SpeakerItem[],
 
   whatToExpect: {
-    headlineLine1: "Why attend",
-    headlineLine2: "GES 2027",
-    items: [
+    eyebrow: "Attention - startups, students and faculty!",
+    headlineLine1: "Why Attend",
+    headlineLine2: "GES?",
+    subtitle: "Forge Long Term Bonds: Associate with E-Cell IIT Kharagpur for:",
+    groups: [
       {
         num: "01",
-        title: "Plenary Keynotes & Panels",
-        body: "Hear directly from practitioner and academic leaders in curated plenary sessions and moderated debates.",
+        title: "Startups",
+        items: [
+          "Mentorship, team-building, resource access and funding opportunities for selected student teams",
+          "Access to free incubation and patenting support by IIT Kharagpur for selected startup teams",
+        ],
       },
       {
         num: "02",
-        title: "Research & Case Presentation",
-        body: "Present abstracts, full papers, and case studies to an international cohort of scholars and reviewers.",
+        title: "Students",
+        items: [
+          "Access to structured upskilling modules, projects and internship programs for students",
+        ],
       },
       {
         num: "03",
-        title: "Hands-On Workshops",
-        body: "Join small-group, capacity-capped workshops on venture design, policy impact, and research methodology.",
+        title: "Partnering Institutes",
+        items: [
+          "Long term collaborations of partnering institutes with IIT Kharagpur for Entrepreneurship activities",
+          "Collaboration with IIT Kharagpur labs for product development and Research",
+          "Opportunities to co-host IIC activities",
+        ],
+      },
+    ],
+    forStartupsTitle: "For Startups",
+    items: [
+      {
+        num: "01",
+        title: "Intern Carnival",
+        body: "Intern Carnival is a curated event providing startups an exciting opportunity to hire interns from a pool of talented IIT Kharagpur students and enthusiastic GES '24 participants.",
       },
       {
-        num: "04",
-        title: "Cross-Sector Networking",
-        body: "Connect across founders, researchers, investors, and ecosystem institutions in structured networking blocks.",
+        num: "02",
+        title: "Investor Startup Connect",
+        body: "Provides opportunities to startups for funding and mentoring by industry experts, with a chance to pitch to investors from varied sectors and top VCs from the country and even abroad!",
+      },
+      {
+        num: "03",
+        title: "Product Expo",
+        body: "Showcase your innovative products in front of a vast audience comprising the tech-savvy generation of students, eminent entrepreneurs, industry leaders, and professors.",
       },
     ] satisfies ExpectItem[],
   },
