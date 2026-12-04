@@ -70,6 +70,7 @@ export interface MarqueeImage {
 export const siteContent = {
   brand: {
     name: "GES 2027",
+    navTitle: "Global Entrepreneurship Summit",
     shortName: "GES",
     eventName: "Global Entrepreneurship Summit 2027",
     conferenceName: "GES 2027 Research Conference",
@@ -127,44 +128,12 @@ export const siteContent = {
     ctaLabel: "REGISTER",
     ctaHref: "/#tickets",
     items: [
-      { type: "link", href: "/", label: "Home" },
-      {
-        type: "dropdown",
-        label: "Summit",
-        items: [
-          { href: "/#about", label: "About GES?" },
-          { href: "/#speakers", label: "Past Speakers" },
-          { href: "/speakers", label: "Speakers Directory" },
-          { href: "/#venue", label: "Venue" },
-        ],
-      },
-      {
-        type: "dropdown",
-        label: "Conference",
-        items: [
-          { href: "/#schedule", label: "Featured Sessions" },
-          { href: "/agenda", label: "Full Programme" },
-          { href: "/#why-attend", label: "Why Attend GES?" },
-        ],
-      },
-      {
-        type: "dropdown",
-        label: "Attend",
-        items: [
-          { href: "/#tickets", label: "Register" },
-          { href: "/#schedule", label: "Programme" },
-          { href: "/#faq", label: "FAQs" },
-        ],
-      },
-      {
-        type: "dropdown",
-        label: "Sponsors",
-        items: [
-          { href: "/#partners", label: "Current Sponsors" },
-          { href: "/#contact", label: "Sponsorship Inquiries" },
-        ],
-      },
-      { type: "link", href: "/#contact", label: "Contact" },
+      { type: "link", href: "/#about", label: "ABOUT" },
+      { type: "link", href: "/#schedule", label: "EVENTS" },
+      { type: "link", href: "/#why-attend", label: "COMPETITIONS" },
+      { type: "link", href: "/#speakers", label: "SPEAKERS" },
+      { type: "link", href: "/#partners", label: "SPONSORS" },
+      { type: "link", href: "/#contact", label: "CONTACT" },
     ] satisfies NavItem[],
   },
 

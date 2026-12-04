@@ -114,9 +114,9 @@ export default function NavNextConfo() {
       >
         <Link
           href="/"
-          className={`relative z-10 font-bold tracking-[-0.02em] text-xl transition-colors duration-300 hover:opacity-80 ${textLight ? "text-white" : "text-[#1e293b]"}`}
+          className={`relative z-10 font-bold tracking-[-0.02em] text-sm sm:text-base xl:text-lg whitespace-nowrap shrink-0 transition-colors duration-300 hover:opacity-80 ${textLight ? "text-white" : "text-[#1e293b]"}`}
         >
-          {siteContent.brand.name}<span className="text-[#2563eb]">.</span>
+          {siteContent.brand.navTitle}<span className="text-[#2563eb]">.</span>
         </Link>
 
         {/* Desktop nav */}
