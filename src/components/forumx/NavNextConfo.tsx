@@ -111,7 +111,7 @@ export default function NavNextConfo() {
         initial={{ y: -80 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-6 lg:px-10"
+        className="relative flex h-[72px] w-full items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <Link
           href="/"
@@ -119,19 +119,19 @@ export default function NavNextConfo() {
           className="relative z-10 flex items-center gap-3 shrink-0 transition-opacity duration-300 hover:opacity-80"
         >
           <Image
-            src={siteContent.brand.logos.ecellHeader}
-            alt={siteContent.brand.logos.ecellHeaderAlt}
-            width={180}
-            height={36}
-            className={`h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert"}`}
-            priority
-          />
-          <Image
             src={siteContent.brand.logos.gesBanner}
             alt={siteContent.brand.logos.gesBannerAlt}
             width={180}
             height={42}
-            className={`h-7 sm:h-9 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert hue-rotate-180"}`}
+            className={`h-8 sm:h-10 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert hue-rotate-180"}`}
+            priority
+          />
+          <Image
+            src={siteContent.brand.logos.ecellHeader}
+            alt={siteContent.brand.logos.ecellHeaderAlt}
+            width={180}
+            height={36}
+            className={`hidden sm:block h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert"}`}
             priority
           />
         </Link>
