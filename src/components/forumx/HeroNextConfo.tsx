@@ -48,10 +48,10 @@ export default function HeroNextConfo() {
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
           {/* Headline: GES left, SUMMIT 2027 right-aligned below */}
           <h1>
-            <span className="block font-extrabold italic tracking-[-0.04em] text-white text-[3.5rem] sm:text-[5rem] md:text-[6.5rem] lg:text-[8rem] xl:text-[9.5rem] leading-[0.95] uppercase">
+            <span className="block font-extrabold italic tracking-[-0.04em] text-white text-[2rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.95] uppercase">
               {siteContent.hero.headlineLine1}
             </span>
-            <span className="block text-right font-extrabold italic tracking-[-0.04em] text-white text-[3.5rem] sm:text-[5rem] md:text-[6.5rem] lg:text-[8rem] xl:text-[9.5rem] leading-[0.95] uppercase">
+            <span className="block text-right font-extrabold italic tracking-[-0.04em] text-white text-[2.5rem] sm:text-[4rem] md:text-[5.25rem] lg:text-[6.5rem] xl:text-[7.5rem] leading-[0.95] uppercase">
               {siteContent.hero.headlineLine2}
             </span>
           </h1>

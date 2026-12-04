@@ -149,7 +149,7 @@ export const siteContent = {
     image: "/assets/legacy/assets/about1-XcE6sFxG.jpg",
     imageAlt:
       "Global Entrepreneurship Summit keynote and audience at IIT Kharagpur",
-    headlineLine1: "GES",
+    headlineLine1: "GLOBAL ENTREPRENEURSHIP",
     headlineLine2: "SUMMIT 2027",
     tagline: "ODYSSEY OF OPULENCE",
     description:
