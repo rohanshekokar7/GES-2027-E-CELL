@@ -3,7 +3,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import HoverAnimationButton from "@/components/ui/HoverAnimationButton";
-import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { siteContent } from "@/content/site";
 
 export default function ReadyToJoinCTA() {
@@ -11,20 +10,7 @@ export default function ReadyToJoinCTA() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section data-dark-section className="relative overflow-hidden pt-24 pb-32 lg:pt-32 lg:pb-40">
-      {/* Dark background - same as About section */}
-      <div className="absolute inset-0 bg-[#000]" aria-hidden />
-      <DottedGlowBackground
-        className="inset-0"
-        gap={16}
-        radius={1.5}
-        color="rgba(255,255,255,0.15)"
-        darkColor="rgba(255,255,255,0.2)"
-        glowColor="rgba(37, 99, 235, 0.7)"
-        darkGlowColor="rgba(37, 99, 235, 0.8)"
-        opacity={0.8}
-      />
-
+    <section className="relative overflow-hidden bg-[#f4f4f5] pt-24 pb-32 lg:pt-32 lg:pb-40 text-[#0f172a]">
       <div ref={ref} className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,7 +19,7 @@ export default function ReadyToJoinCTA() {
           className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-20"
         >
           {/* Left: headline */}
-          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] text-white leading-[1.08] tracking-tight uppercase shrink-0 lg:max-w-[52%]">
+          <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] xl:text-[4rem] text-[#0f172a] leading-[1.08] tracking-tight uppercase shrink-0 lg:max-w-[52%]">
             {siteContent.cta.headlineLine1}
             <br />
             <span>{siteContent.cta.headlineLine2}</span>
@@ -43,7 +29,7 @@ export default function ReadyToJoinCTA() {
 
           {/* Right: description + CTA */}
           <div className="flex flex-col gap-8 lg:max-w-xl">
-            <p className="font-inter text-[18px] sm:text-[20px] leading-[1.75] text-white/90">
+            <p className="font-inter text-[18px] sm:text-[20px] leading-[1.75] text-[#475569]">
               {siteContent.cta.description}
             </p>
             <HoverAnimationButton

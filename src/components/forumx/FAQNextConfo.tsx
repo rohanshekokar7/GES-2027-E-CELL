@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { siteContent } from "@/content/site";
 
 const faqs = siteContent.faq.items;
@@ -10,34 +11,44 @@ export default function FAQNextConfo() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative bg-[#f4f4f5] pt-16 pb-24 lg:pt-24 lg:pb-32 text-[#0f172a]">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+    <section id="faq" data-dark-section className="relative overflow-hidden bg-[#000] pt-16 pb-24 lg:pt-24 lg:pb-32 text-white">
+      <DottedGlowBackground
+        className="inset-0"
+        gap={16}
+        radius={1.5}
+        color="rgba(255,255,255,0.12)"
+        darkColor="rgba(255,255,255,0.15)"
+        glowColor="rgba(37, 99, 235, 0.5)"
+        darkGlowColor="rgba(37, 99, 235, 0.6)"
+        opacity={0.7}
+      />
+      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-16 lg:items-start">
           {/* Left: stacked title */}
-          <h2 className="font-space-grotesk font-bold text-[2.25rem] leading-[1.15] tracking-tight uppercase text-left sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.75rem] lg:sticky lg:top-24">
+          <h2 className="font-space-grotesk font-bold text-[2.25rem] leading-[1.15] tracking-tight uppercase text-left text-white sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.75rem] lg:sticky lg:top-24">
             <span className="block">Frequently</span>
             <span className="block mt-1">Asked</span>
             <span className="block mt-1">Questions</span>
           </h2>
 
           {/* Right: accordion */}
-          <div className="border-t border-[#e5e7eb]">
+          <div className="border-t border-white/15">
             {faqs.map((faq, i) => (
               <div
                 key={faq.q}
                 onMouseEnter={() => setOpenIndex(i)}
                 onMouseLeave={() => setOpenIndex((prev) => (prev === i ? null : prev))}
-                className="border-b border-[#e5e7eb]"
+                className="border-b border-white/15"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
                   className="flex w-full items-center justify-between gap-4 py-5 lg:py-6 text-left group"
                 >
-                  <span className="font-semibold text-[#0f172a] text-base lg:text-[32px] pr-4">
+                  <span className="font-semibold text-white text-base lg:text-[32px] pr-4">
                     {faq.q}
                   </span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#0f172a] transition-colors group-hover:bg-[#e5e7eb]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors group-hover:bg-white/10">
                     {openIndex === i ? (
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -58,7 +69,7 @@ export default function FAQNextConfo() {
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 lg:pb-6 text-[15px] lg:text-[16px] leading-[1.7] text-[#475569]">
+                      <p className="pb-5 lg:pb-6 text-[15px] lg:text-[16px] leading-[1.7] text-white/75">
                         {faq.a}
                       </p>
                     </motion.div>
