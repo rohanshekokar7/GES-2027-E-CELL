@@ -14,7 +14,7 @@ export default function FAQNextConfo() {
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-16 lg:items-start">
           {/* Left: stacked title */}
-          <h2 className="font-space-grotesk font-bold text-[2.25rem] leading-[1.15] tracking-tight uppercase text-left sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.75rem]">
+          <h2 className="font-space-grotesk font-bold text-[2.25rem] leading-[1.15] tracking-tight uppercase text-left sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.75rem] lg:sticky lg:top-24">
             <span className="block">Frequently</span>
             <span className="block mt-1">Asked</span>
             <span className="block mt-1">Questions</span>
