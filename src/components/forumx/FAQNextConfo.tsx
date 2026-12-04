@@ -25,6 +25,8 @@ export default function FAQNextConfo() {
             {faqs.map((faq, i) => (
               <div
                 key={faq.q}
+                onMouseEnter={() => setOpenIndex(i)}
+                onMouseLeave={() => setOpenIndex((prev) => (prev === i ? null : prev))}
                 className="border-b border-[#e5e7eb]"
               >
                 <button
