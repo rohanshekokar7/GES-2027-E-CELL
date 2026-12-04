@@ -48,7 +48,7 @@ export default function HeroNextConfo() {
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
           {/* Headline: GES left, SUMMIT 2027 right-aligned below */}
           <h1>
-            <span className="block font-extrabold italic tracking-[-0.04em] text-white text-[2rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.95] uppercase">
+            <span className="block font-extrabold italic tracking-[-0.04em] text-white text-[2.15rem] sm:text-[3.3rem] md:text-[4.4rem] lg:text-[5.3rem] xl:text-[6.2rem] leading-[0.95] uppercase">
               {siteContent.hero.headlineLine1}
             </span>
             <span className="block text-right font-extrabold italic tracking-[-0.04em] text-white text-[2.5rem] sm:text-[4rem] md:text-[5.25rem] lg:text-[6.5rem] xl:text-[7.5rem] leading-[0.95] uppercase">
@@ -57,7 +57,7 @@ export default function HeroNextConfo() {
           </h1>
 
           {/* Bottom bar: CTA left, location + date right */}
-          <div className="mt-10 lg:mt-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-12">
+          <div className="mt-20 lg:mt-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-12">
             {/* Left: tagline + description + button */}
             <div className="max-w-lg">
               <p className="text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
