@@ -52,16 +52,16 @@ export default function FooterNextConfo() {
       />
 
       <div className="relative mx-auto max-w-[1400px] px-6 py-16 lg:px-10 lg:py-20">
-        <div className="rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(234,88,12,0.18),transparent_42%),#0b0b0f] p-8 sm:p-12 lg:p-14 shadow-2xl">
+        <div className="rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.28),transparent_45%),#0b0b0f] p-8 sm:p-12 lg:p-14 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
-            {/* Left: GES logo only + tagline + email register */}
+            {/* Left: blue-tinted GES logo only + tagline + email register */}
             <div className="max-w-lg">
               <Image
                 src={siteContent.brand.logos.gesBanner}
                 alt={siteContent.brand.logos.gesBannerAlt}
                 width={260}
                 height={60}
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-12 sm:h-14 w-auto object-contain hue-rotate-[200deg] saturate-150"
               />
               <p className="mt-5 text-lg font-semibold text-white">
                 Join us to inspire innovation
@@ -81,9 +81,11 @@ export default function FooterNextConfo() {
                 </div>
                 <button
                   type="submit"
-                  className="rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(249,115,22,0.45)] transition-opacity hover:opacity-90 cursor-pointer"
+                  className="btn-hover-anim btn-hover-anim-primary shrink-0 !py-3 !px-8 text-[15px] tracking-widest cursor-pointer"
                 >
-                  REGISTER
+                  <span className="text-container">
+                    <span className="text">REGISTER</span>
+                  </span>
                 </button>
               </form>
             </div>
