@@ -19,6 +19,8 @@ export interface SpeakerItem {
   roleTag: string;
   sessionTitle: string;
   featured: boolean;
+  linkedin?: string;
+  twitter?: string;
 }
 
 export interface ExpectItem {
@@ -204,6 +206,8 @@ export const siteContent = {
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
+      linkedin: "https://www.linkedin.com/company/physicswallah",
+      twitter: "https://x.com/PhysicswallahAP",
     },
     {
       name: "Anupam Mittal",
@@ -216,6 +220,8 @@ export const siteContent = {
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
+      linkedin: "https://www.linkedin.com/in/anupammittal007",
+      twitter: "https://x.com/AnupamMittal",
     },
     {
       name: "Sundar Pichai",
@@ -228,6 +234,8 @@ export const siteContent = {
       roleTag: "KEYNOTE",
       sessionTitle: "Keynote Session — Global Entrepreneurship Summit",
       featured: true,
+      linkedin: "https://www.linkedin.com/in/sundarpichai",
+      twitter: "https://x.com/sundarpichai",
     },
     {
       name: "Arjun Malhotra",
