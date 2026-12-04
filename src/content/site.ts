@@ -72,6 +72,14 @@ export const siteContent = {
     name: "GES 2027",
     navTitle: "Global Entrepreneurship Summit",
     shortName: "GES",
+    logos: {
+      ecellHeader: "/assets/logos/ecell-iitkgp-header.png",
+      ecellHeaderAlt:
+        "IIT Kharagpur Platinum Jubilee, Entrepreneurship Cell IIT Kharagpur, and Rajendra Mishra School of Engineering Entrepreneurship",
+      gesBanner: "/assets/logos/ges-logo-banner.png",
+      gesBannerAlt:
+        "Global Entrepreneurship Summit — Odyssey of Opulence, 30th Jan - 1st Feb",
+    },
     eventName: "Global Entrepreneurship Summit 2027",
     conferenceName: "GES 2027 Research Conference",
     tagline: "ODYSSEY OF OPULENCE",

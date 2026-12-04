@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useScroll, AnimatePresence, useMotionValueEvent } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import HoverAnimationButton from "@/components/ui/HoverAnimationButton";
@@ -114,9 +115,17 @@ export default function NavNextConfo() {
       >
         <Link
           href="/"
-          className={`relative z-10 font-bold tracking-[-0.02em] text-sm sm:text-base xl:text-lg whitespace-nowrap shrink-0 transition-colors duration-300 hover:opacity-80 ${textLight ? "text-white" : "text-[#1e293b]"}`}
+          className={`relative z-10 flex items-center gap-3 font-bold tracking-[-0.02em] text-sm sm:text-base whitespace-nowrap shrink-0 transition-colors duration-300 hover:opacity-80 ${textLight ? "text-white" : "text-[#1e293b]"}`}
         >
-          {siteContent.brand.navTitle}<span className="text-[#2563eb]">.</span>
+          <Image
+            src={siteContent.brand.logos.ecellHeader}
+            alt={siteContent.brand.logos.ecellHeaderAlt}
+            width={180}
+            height={36}
+            className={`h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${textLight ? "" : "invert"}`}
+            priority
+          />
+          <span className="hidden xl:inline">{siteContent.brand.navTitle}<span className="text-[#2563eb]">.</span></span>
         </Link>
 
         {/* Desktop nav */}

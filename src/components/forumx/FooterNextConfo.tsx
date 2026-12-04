@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Linkedin, Twitter } from "lucide-react";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { siteContent } from "@/content/site";
@@ -33,6 +34,13 @@ export default function FooterNextConfo() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           {/* Logo + Contact */}
           <div className="lg:col-span-2">
+            <Image
+              src={siteContent.brand.logos.ecellHeader}
+              alt={siteContent.brand.logos.ecellHeaderAlt}
+              width={260}
+              height={52}
+              className="mb-5 h-10 sm:h-12 w-auto object-contain"
+            />
             <p className="font-space-grotesk font-bold text-4xl lg:text-5xl tracking-tight text-white">
               {siteContent.footer.brandLabel}<span className="text-[#2563eb]">.</span>
             </p>
