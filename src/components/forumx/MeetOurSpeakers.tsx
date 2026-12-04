@@ -54,12 +54,12 @@ export default function MeetOurSpeakers() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#f4f4f5">
+              <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#f4f4f5]">
                 <Image
                   src={s.image}
                   alt={s.name}
                   fill
-                  className="object-cover grayscale transition-[filter] duration-700 ease-out group-hover:grayscale-0"
+                  className="object-cover object-top grayscale transition-[filter] duration-700 ease-out group-hover:grayscale-0"
                   sizes="(max-width: 640px) 100vw, 33vw"
                 />
                 {/* Grey overlay that fades out on hover */}
