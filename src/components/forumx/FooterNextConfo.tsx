@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Instagram, Linkedin, Mail } from "lucide-react";
@@ -29,6 +29,18 @@ const rightLinks = [
 
 export default function FooterNextConfo() {
   const [email, setEmail] = useState("");
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,8 +64,23 @@ export default function FooterNextConfo() {
       />
 
       <div className="relative mx-auto max-w-[1100px] px-6 py-16 lg:px-10 lg:py-20">
-        <div className="rounded-3xl border border-white/25 ring-1 ring-blue-500/20 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(37,99,235,0.18),transparent_50%),#0f172a]/90 p-8 sm:p-10 lg:p-12 shadow-[0_0_60px_rgba(37,99,235,0.18)] backdrop-blur-md">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
+        <div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          className="relative overflow-hidden rounded-3xl border border-white/25 ring-1 ring-blue-500/20 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(37,99,235,0.18),transparent_50%),#0f172a]/90 p-8 sm:p-10 lg:p-12 shadow-[0_0_60px_rgba(37,99,235,0.18)] backdrop-blur-md transition-all duration-300 hover:border-blue-400/50 hover:shadow-[0_0_80px_rgba(59,130,246,0.3)]"
+        >
+          {/* Interactive cursor spotlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+            style={{
+              opacity: isHovered ? 1 : 0,
+              background: `radial-gradient(520px circle at ${mousePos.x}px ${mousePos.y}px, rgba(59, 130, 246, 0.22), transparent 60%)`,
+            }}
+          />
+          <div className="relative flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
             {/* Left: blue-tinted GES logo only + tagline + email register */}
             <div className="max-w-lg">
               <Image
