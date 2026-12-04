@@ -19,9 +19,9 @@ export default function Home() {
       <WhatToExpect />
       <ConferenceSessionsImage />
       <FeaturedSessions />
-      <FAQNextConfo />
       <ReadyToJoinCTA />
       <ImagesMarquee />
+      <FAQNextConfo />
     </>
   );
 }
