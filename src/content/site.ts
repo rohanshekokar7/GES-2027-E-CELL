@@ -366,18 +366,19 @@ export const siteContent = {
       },
       {
         num: "02",
-        title: "Students",
-        items: [
-          "Access to structured upskilling modules, projects and internship programs for students",
-        ],
-      },
-      {
-        num: "03",
         title: "Partnering Institutes",
         items: [
           "Long term collaborations of partnering institutes with IIT Kharagpur for Entrepreneurship activities",
           "Collaboration with IIT Kharagpur labs for product development and Research",
           "Opportunities to co-host IIC activities",
+        ],
+      },
+      {
+        num: "03",
+        title: "Students",
+        items: [
+          "Access to structured upskilling modules, projects and internship programs for students",
+          "Exposure to global keynote sessions, hands-on workshops, and networking with founders and investors",
         ],
       },
     ],

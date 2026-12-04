@@ -46,7 +46,7 @@ export default function WhatToExpect() {
               className="flex flex-col h-full"
             >
               <div className={`flex flex-col flex-1 rounded-2xl ${groupCardColors[i % groupCardColors.length]} p-8`}>
-                <h3 className="font-space-grotesk font-black text-[1.65rem] sm:text-[1.9rem] text-[#0f172a] uppercase tracking-wide">
+                <h3 className="font-space-grotesk font-black text-[1.65rem] sm:text-[1.9rem] text-[#0f172a] uppercase tracking-wide text-center">
                   {grp.title}
                 </h3>
 
